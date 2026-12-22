@@ -21,7 +21,11 @@ FITHISAB includes an expanded Indian food catalogue covering all **28 states, 8 
 - **Frontend loader:** `index.html` fetches `/foods-indian.json` (`cache: 'no-store'`) on `window.load`, deduplicates by `id`, merges into `DEFAULT_FOODS` and `state.foods`, and re-triggers the search dropdown if a query is already typed.
 
 ### Rebuilding the Database
-```bash
+node build-foods-json.js
+
+> **Macro & Serving Note:** Entries in `foods-indian.json` use **estimated per-100g macro baselines**. Double-check portion weights and macros for foods you log frequently, and enable the **Restaurant Oil/Butter Buffer** when logging outside/restaurant meals.
+
+---
 
 ## Complete User Manual
 
@@ -49,7 +53,7 @@ FITHISAB includes an expanded Indian food catalogue covering all **28 states, 8 
 8. **Deleting a meal entry:** Click the **`×`** icon on the right side of any logged item.
 
 ### 4. Logging Water Intake
-- Tap **+1 Glass (250ml)**, **+500ml**, **+1 L**, **+2 L**, or **+3 L** on the **Water Intake** card.
+- Tap **+1 Glass (250ml)**, **+500ml**, **+1 L**, or **+3 L** on the **Water Intake** card.
 - Tap **Undo** to remove the most recent water entry for the selected day.
 
 ### 5. Logging Workouts (Gym Tab)
