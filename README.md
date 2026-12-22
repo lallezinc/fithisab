@@ -22,8 +22,6 @@ FITHISAB includes an expanded Indian food catalogue covering all **28 states, 8 
 
 ### Rebuilding the Database
 ```bash
-node build-foods-json.js
----
 
 ## Complete User Manual
 
