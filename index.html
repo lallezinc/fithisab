@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FITHISAB — Every Bite. Every Rep. Every Result.</title>
+  <meta name="theme-color" content="#09090b" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FITHISAB" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            zinc: {
+              850: '#1f1f23',
+              925: '#111114',
+              950: '#09090b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #111114; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .tab-fade { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 pb-24 md:pb-10">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-xs rounded-xl border border-zinc-700 bg-zinc-900/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur transition-all duration-200"></div>
+
+  <!-- Desktop Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+   <img src="/icon.png" alt="FITHISAB" class="h-9 w-9 rounded-xl object-cover shadow-lg" />
+
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-white leading-none">FIT<span class="text-emerald-400">HISAB</span></h1>
+          <p class="text-[11px] font-medium text-zinc-400 leading-tight">Every Bite. Every Rep. Every Result.</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900/80 p-1">
+        <button data-tab="fuel" class="nav-btn-desktop flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18C7.5 3 4 6.5 4 11c0 3 2 5.5 4.5 6.5M12 3c4.5 0 8 3.5 8 8 0 3-2 5.5-4.5 6.5"/></svg>
+          Food
+        </button>
+        <button data-tab="gym" class="nav-btn-desktop flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h3v4H3v-4zm15 0h3v4h-3v-4zM6 8h2v8H6V8zm10 0h2v8h-2V8zm-8 4h8"/></svg>
+          Gym
+        </button>
+        <button data-tab="reports" class="nav-btn-desktop flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5m5 5V7m5 9v-3"/></svg>
+          Reports
+        </button>
+      </nav>
+
+      <!-- Global Date Switcher -->
+      <div class="flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900 px-1.5 py-1">
+        <button id="prevDayBtn" title="Previous Day" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="todayBtn" class="px-2 text-xs font-semibold text-zinc-200 hover:text-white transition whitespace-nowrap" title="Jump to Today">Today</button>
+        <div class="relative flex items-center">
+          <button id="openCalendarBtn" type="button" tabindex="-1" aria-hidden="true" title="Pick a date (last 3 months history)" class="pointer-events-none rounded-lg p-1.5 text-zinc-400 transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+          <input id="datePickerInput" type="date" aria-label="Select date" title="Pick a date (last 3 months history)" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+        </div>
+        <button id="nextDayBtn" title="Next Day" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-5">
+
+    <!-- ==================== TAB 1: FUEL ==================== -->
+    <section id="tab-fuel" class="tab-content tab-fade space-y-5">
+      <!-- Daily Calorie Calculator & Profile Card -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Daily Calorie Calculator</p>
+            <p id="calcSummaryText" class="text-[11px] text-zinc-400 mt-0.5">Enter height, weight, age &amp; workout level to auto-calculate today's target</p>
+          </div>
+          <button id="applyCalcTargetsBtn" type="button" class="rounded-xl bg-emerald-600/90 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition">
+            Apply Today's Target
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Height (cm)</label>
+            <input id="profHeightInput" type="number" min="100" max="250" step="0.5" placeholder="175"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Weight (kg)</label>
+            <input id="profWeightInput" type="number" min="30" max="250" step="0.1" placeholder="72"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Age (yrs)</label>
+            <input id="profAgeInput" type="number" min="12" max="100" step="1" placeholder="28"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Gender</label>
+            <select id="profGenderSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm font-medium text-white focus:border-emerald-500 focus:outline-none">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Goal</label>
+            <select id="profGoalSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm font-medium text-white focus:border-emerald-500 focus:outline-none">
+              <option value="lose">Lose Weight (-400)</option>
+              <option value="maintain" selected>Maintain</option>
+              <option value="gain">Gain Muscle (+300)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-emerald-400 mb-1">Working Out Today?</label>
+            <select id="profWorkoutSelect" class="w-full rounded-xl border border-emerald-500/40 bg-zinc-950 px-2.5 py-2 text-sm font-semibold text-emerald-300 focus:border-emerald-500 focus:outline-none">
+              <option value="rest">No / Rest Day</option>
+              <option value="light">Light Workout</option>
+              <option value="moderate" selected>Moderate Workout</option>
+              <option value="intense">Intense Workout</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Summary Card -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Daily Calories</p>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="sumCalories" class="text-3xl font-extrabold tracking-tight text-white">0</span>
+              <span class="text-sm font-medium text-zinc-400">/ <span id="targetCaloriesDisplay">1950</span> kcal</span>
+            </div>
+            <p id="remainingCaloriesText" class="mt-0.5 text-xs text-zinc-400">1950 kcal remaining</p>
+          </div>
+          <button id="openTargetsModalBtn" class="rounded-xl border border-zinc-700 bg-zinc-800/80 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">
+            Edit Targets
+          </button>
+        </div>
+
+        <!-- Calorie Progress Bar -->
+        <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div id="calorieProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Macro Pills -->
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-emerald-400">Protein</span>
+              <span id="sumProteinPct" class="text-[11px] font-semibold text-zinc-500">0%</span>
+            </div>
+            <div class="mt-1 text-base font-bold text-white"><span id="sumProtein">0</span><span class="text-xs font-normal text-zinc-400"> / <span id="targetProteinDisplay">135</span>g</span></div>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+              <div id="proteinProgressBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-amber-400">Carbs</span>
+              <span id="sumCarbsPct" class="text-[11px] font-semibold text-zinc-500">0%</span>
+            </div>
+            <div class="mt-1 text-base font-bold text-white"><span id="sumCarbs">0</span><span class="text-xs font-normal text-zinc-400"> / <span id="targetCarbsDisplay">180</span>g</span></div>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+              <div id="carbsProgressBar" class="h-full rounded-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-rose-400">Fat</span>
+              <span id="sumFatPct" class="text-[11px] font-semibold text-zinc-500">0%</span>
+            </div>
+            <div class="mt-1 text-base font-bold text-white"><span id="sumFat">0</span><span class="text-xs font-normal text-zinc-400"> / <span id="targetFatDisplay">65</span>g</span></div>
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+              <div id="fatProgressBar" class="h-full rounded-full bg-rose-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Nutrients (Fiber, Sugar, Sat Fat, Cholesterol, Sodium) -->
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div class="rounded-xl border border-zinc-800/70 bg-zinc-950/40 px-3 py-2">
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-teal-400">Fiber</span>
+            <div class="mt-0.5 text-sm font-bold text-white"><span id="sumFiber">0</span><span class="text-[10px] font-normal text-zinc-400"> / <span id="targetFiberDisplay">30</span>g</span></div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/70 bg-zinc-950/40 px-3 py-2">
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-pink-400">Sugar</span>
+            <div class="mt-0.5 text-sm font-bold text-white"><span id="sumSugar">0</span><span class="text-[10px] font-normal text-zinc-400"> / <span id="targetSugarDisplay">50</span>g</span></div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/70 bg-zinc-950/40 px-3 py-2">
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-orange-400">Sat. Fat</span>
+            <div class="mt-0.5 text-sm font-bold text-white"><span id="sumSatFat">0</span><span class="text-[10px] font-normal text-zinc-400"> / <span id="targetSatFatDisplay">20</span>g</span></div>
+          </div>
+          <div class="rounded-xl border border-zinc-800/70 bg-zinc-950/40 px-3 py-2">
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-violet-400">Cholesterol</span>
+            <div class="mt-0.5 text-sm font-bold text-white"><span id="sumChol">0</span><span class="text-[10px] font-normal text-zinc-400"> / <span id="targetCholDisplay">300</span>mg</span></div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-xl border border-zinc-800/70 bg-zinc-950/40 px-3 py-2">
+            <span class="block text-[10px] font-semibold uppercase tracking-wide text-sky-400">Sodium</span>
+            <div class="mt-0.5 text-sm font-bold text-white"><span id="sumSodium">0</span><span class="text-[10px] font-normal text-zinc-400"> / <span id="targetSodiumDisplay">2300</span>mg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Tracker Card -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Water Intake</p>
+            <div class="mt-0.5 flex items-baseline gap-2">
+              <span id="sumWaterLiters" class="text-2xl font-extrabold text-white">0.00 L</span>
+              <span class="text-xs font-medium text-zinc-400">(<span id="sumWaterGlasses">0</span> glasses · <span id="sumWaterMl">0</span> / <span id="targetWaterDisplay">3000</span> ml)</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-water-add="250" class="water-quick-btn rounded-xl border border-cyan-500/40 bg-cyan-950/40 px-2.5 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-900/50 transition">+1 Glass (250ml)</button>
+            <button type="button" data-water-add="500" class="water-quick-btn rounded-xl border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">+500ml</button>
+            <button type="button" data-water-add="1000" class="water-quick-btn rounded-xl border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">+1 L</button>
+            <button type="button" data-water-add="2000" class="water-quick-btn rounded-xl border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">+2 L</button>
+            <button type="button" data-water-add="3000" class="water-quick-btn rounded-xl border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">+3 L</button>
+            <button type="button" id="waterUndoBtn" class="rounded-xl border border-rose-500/40 bg-rose-950/30 px-2.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-900/40 transition" title="Undo last water log">Undo</button>
+          </div>
+        </div>
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
+          <div id="waterProgressBar" class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-sky-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Quick Add Meal Form -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-bold text-white">Log Indian Food</h2>
+          <button id="openCustomFoodModalBtn" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">+ Add Custom Food</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- Meal Type -->
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Meal</label>
+            <select id="mealTypeSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-medium text-white focus:border-emerald-500 focus:outline-none">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+          </div>
+
+          <!-- Search Food with Autocomplete -->
+          <div class="sm:col-span-5 relative">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Food Item</label>
+            <input id="foodSearchInput" type="text" placeholder="Search chicken, paneer, dal, roti..." autocomplete="off"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" />
+            <div id="foodSuggestions" class="absolute left-0 right-0 top-full z-20 mt-1 hidden max-h-60 overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="sm:col-span-2">
+            <label id="foodQtyLabel" class="block text-[11px] font-semibold text-zinc-400 mb-1">Qty (g)</label>
+            <input id="foodQtyInput" type="number" step="any" min="0.1" value="100"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+
+          <!-- Unit selector (g, piece/serving, or bowl) -->
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Unit</label>
+            <select id="foodUnitSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-medium text-white focus:border-emerald-500 focus:outline-none">
+              <option value="g">grams (g)</option>
+              <option value="piece">piece / srv</option>
+              <option value="bowl">bowl</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bowl Size Presets Panel (shown when Bowl unit is selected) -->
+        <div id="bowlPresetsPanel" class="mt-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-emerald-300">Bowl Size:</span>
+            <select id="bowlSizeSelect" class="rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1 text-xs font-semibold text-white focus:border-emerald-500 focus:outline-none">
+              <option value="small">Small Bowl</option>
+              <option value="medium" selected>Medium Bowl</option>
+              <option value="large">Large Bowl</option>
+            </select>
+            <label class="flex items-center gap-1 text-[11px] text-zinc-300">
+              <span>Preset (g):</span>
+              <input id="bowlPresetGramsInput" type="number" min="20" max="1500" step="5" value="250"
+                class="w-20 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs font-semibold text-emerald-300 focus:border-emerald-500 focus:outline-none" />
+            </label>
+          </div>
+          <span id="bowlTotalGramsHint" class="text-[11px] font-semibold text-zinc-400">1 Medium Bowl = 250g</span>
+        </div>
+
+        <!-- Restaurant Oil Buffer Toggle + Live Preview -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800/80 bg-zinc-950/60 px-3 py-2.5">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-zinc-300">
+              <input id="oilBufferToggle" type="checkbox" class="h-4 w-4 rounded border-zinc-600 bg-zinc-900 text-emerald-500 focus:ring-emerald-500" />
+              <span>Restaurant Oil/Butter Buffer</span>
+            </label>
+            <select id="oilBufferAmount" class="hidden rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs font-semibold text-amber-300 focus:outline-none">
+              <option value="40">+40 kcal (~1 tsp)</option>
+              <option value="80" selected>+80 kcal (~2 tsp)</option>
+              <option value="120">+120 kcal (~1 tbsp)</option>
+            </select>
+          </div>
+
+          <div id="foodLivePreview" class="text-xs font-semibold text-zinc-400">
+            Select a food to preview macros
+          </div>
+        </div>
+
+        <div class="mt-3 flex justify-end">
+          <button id="addFoodLogBtn" class="w-full sm:w-auto rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/40 hover:bg-emerald-500 active:scale-[0.98] transition">
+            + Log Food
+          </button>
+        </div>
+      </div>
+
+      <!-- Logged Meals Grouped by Type -->
+      <div id="mealsListContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: GYM ==================== -->
+    <section id="tab-gym" class="tab-content tab-fade hidden space-y-5">
+      <!-- Workout Summary + Rest Timer Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Active Session</p>
+            <div class="mt-1 flex items-baseline gap-4">
+              <div>
+                <span id="gymTotalSets" class="text-2xl font-extrabold text-white">0</span>
+                <span class="text-xs font-medium text-zinc-400 ml-1">sets</span>
+              </div>
+              <div>
+                <span id="gymTotalVolume" class="text-2xl font-extrabold text-indigo-400">0</span>
+                <span class="text-xs font-medium text-zinc-400 ml-1">kg vol</span>
+              </div>
+              <div>
+                <span id="gymCardioMin" class="text-2xl font-extrabold text-cyan-400">0</span>
+                <span class="text-xs font-medium text-zinc-400 ml-1">min cardio</span>
+              </div>
+            </div>
+          </div>
+          <button id="openCustomExerciseModalBtn" class="shrink-0 rounded-xl border border-zinc-700 bg-zinc-800/80 px-3 py-2 text-xs font-semibold text-indigo-300 hover:bg-zinc-700 transition">
+            + Exercise
+          </button>
+        </div>
+
+        <!-- Built-in Rest Timer -->
+        <div class="md:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Rest Timer</span>
+            <span id="restTimerDisplay" class="font-mono text-2xl font-extrabold text-white">01:30</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+              <button data-preset="30" class="timer-preset rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-[11px] font-semibold text-zinc-300 hover:border-indigo-500 hover:text-white">30s</button>
+              <button data-preset="60" class="timer-preset rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-[11px] font-semibold text-zinc-300 hover:border-indigo-500 hover:text-white">60s</button>
+              <button data-preset="90" class="timer-preset rounded-lg border border-indigo-500/60 bg-indigo-950/40 px-2 py-1 text-[11px] font-semibold text-indigo-300">90s</button>
+              <button data-preset="120" class="timer-preset rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-[11px] font-semibold text-zinc-300 hover:border-indigo-500 hover:text-white">120s</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="timerStartPauseBtn" class="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-bold text-white hover:bg-indigo-500">Start</button>
+              <button id="timerResetBtn" class="rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-semibold text-zinc-300 hover:bg-zinc-700">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log Exercise Form -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Category</label>
+            <select id="exerciseCategorySelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-medium text-white focus:border-indigo-500 focus:outline-none">
+              <option value="All">All Categories</option>
+              <option value="Chest">Chest</option>
+              <option value="Back">Back</option>
+              <option value="Legs">Legs</option>
+              <option value="Shoulders">Shoulders</option>
+              <option value="Biceps">Biceps</option>
+              <option value="Triceps">Triceps</option>
+              <option value="Core / Abs">Core / Abs</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Athletic Fitness &amp; Performance">Athletic Fitness &amp; Performance</option>
+            </select>
+          </div>
+          <div class="sm:col-span-4 relative">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Quick Search</label>
+            <input id="exerciseSearchInput" type="text" placeholder="Type letters (e.g. L, La, B)..." autocomplete="off"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" />
+            <div id="exerciseSuggestions" class="absolute left-0 right-0 top-full z-20 mt-1 hidden max-h-64 overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl"></div>
+          </div>
+          <div class="sm:col-span-4">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[11px] font-semibold text-zinc-400">Exercise</label>
+              <span id="exerciseCountBadge" class="rounded bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300">0 exercises</span>
+            </div>
+            <select id="exerciseSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-medium text-white focus:border-indigo-500 focus:outline-none"></select>
+          </div>
+        </div>
+
+        <!-- Strength Inputs -->
+        <div id="strengthInputsPanel" class="grid grid-cols-2 sm:grid-cols-12 gap-3 items-end">
+          <div class="col-span-2 sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Side</label>
+            <select id="setSideSelect" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-medium text-white focus:border-indigo-500 focus:outline-none">
+              <option value="Both">Both</option>
+              <option value="Left">Left</option>
+              <option value="Right">Right</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Weight (kg)</label>
+            <input id="setWeightInput" type="number" step="0.5" min="0" placeholder="20"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Reps</label>
+            <input id="setRepsInput" type="number" step="1" min="1" placeholder="10"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="col-span-2 sm:col-span-3 flex items-center gap-2 pb-2">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-zinc-300">
+              <input id="setWarmupToggle" type="checkbox" class="h-4 w-4 rounded border-zinc-600 bg-zinc-900 text-amber-500 focus:ring-amber-500" />
+              <span>Warmup Set</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cardio Inputs -->
+        <div id="cardioInputsPanel" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Duration (min)</label>
+            <input id="cardioDurationInput" type="number" step="0.5" min="1" placeholder="20"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Distance (km)</label>
+            <input id="cardioDistanceInput" type="number" step="0.01" min="0" placeholder="2.0"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Incline / Res.</label>
+            <input id="cardioInclineInput" type="text" placeholder="e.g., 10% / Lvl 6"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Speed (km/h)</label>
+            <input id="cardioSpeedInput" type="number" step="0.1" min="0" placeholder="5.0"
+              class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm font-semibold text-white focus:border-cyan-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+          <button id="copyLastSetBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">
+            Copy Last Set
+          </button>
+          <button id="addWorkoutEntryBtn" type="button" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-950/40 hover:bg-indigo-500 active:scale-[0.98] transition">
+            + Log Set
+          </button>
+        </div>
+      </div>
+
+      <!-- Logged Workout List -->
+      <div id="workoutListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: REPORTS ==================== -->
+    <section id="tab-reports" class="tab-content tab-fade hidden space-y-5">
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">7-Day Calorie Intake vs Target</h3>
+              <p class="text-xs text-zinc-400">Daily eaten kcal compared to your target line</p>
+            </div>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="caloriesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">7-Day Daily Protein Intake</h3>
+              <p class="text-xs text-zinc-400">Grams of protein logged per day</p>
+            </div>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="proteinChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Water Intake Chart -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">7-Day Water Intake</h3>
+            <p class="text-xs text-zinc-400">Daily liters logged compared to your target line</p>
+          </div>
+        </div>
+        <div class="relative h-60 w-full">
+          <canvas id="waterChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Exercise Progression Chart -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Exercise Progression</h3>
+            <p class="text-xs text-zinc-400">Total volume lifted (kg) &amp; max weight per session</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="reportExerciseSelect" class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-indigo-500 focus:outline-none"></select>
+            <select id="reportMetricSelect" class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-indigo-500 focus:outline-none">
+              <option value="volume">Total Volume (kg)</option>
+              <option value="maxWeight">Max Weight (kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="progressionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Data Backup & Demo Controls -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-5">
+        <h3 class="text-sm font-bold text-white">Data Backup &amp; Sync</h3>
+        <p class="mt-0.5 text-xs text-zinc-400">All data is stored locally in your browser. Export JSON or CSV backups anytime.</p>
+
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button id="exportJsonBtn" class="rounded-xl bg-emerald-600/90 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">Export JSON Backup</button>
+          <button id="exportPdfBtn" class="rounded-xl bg-indigo-600/90 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-500 transition">Export 3-Month PDF Report</button>
+          <button id="exportNutritionCsvBtn" class="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">Export Nutrition CSV</button>
+          <button id="exportWorkoutsCsvBtn" class="rounded-xl border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-700 transition">Export Workouts CSV</button>
+          <label class="cursor-pointer rounded-xl border border-indigo-500/50 bg-indigo-950/40 px-4 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-900/50 transition">
+            Import JSON Backup
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2.5 border-t border-zinc-800 pt-4">
+          <button id="loadDemoDataBtn" class="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-900/40 transition">
+            Load Sample 7-Day Demo Data
+          </button>
+          <button id="clearAllDataBtn" class="rounded-xl border border-rose-500/40 bg-rose-950/30 px-4 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-900/40 transition">
+            Clear All Data
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md md:hidden">
+    <div class="mx-auto grid max-w-md grid-cols-3">
+      <button data-tab="fuel" class="nav-btn-mobile flex flex-col items-center gap-1 py-3 text-xs font-semibold transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18C7.5 3 4 6.5 4 11c0 3 2 5.5 4.5 6.5M12 3c4.5 0 8 3.5 8 8 0 3-2 5.5-4.5 6.5"/></svg>
+        <span>Food</span>
+      </button>
+      <button data-tab="gym" class="nav-btn-mobile flex flex-col items-center gap-1 py-3 text-xs font-semibold transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h3v4H3v-4zm15 0h3v4h-3v-4zM6 8h2v8H6V8zm10 0h2v8h-2V8zm-8 4h8"/></svg>
+        <span>Gym</span>
+      </button>
+      <button data-tab="reports" class="nav-btn-mobile flex flex-col items-center gap-1 py-3 text-xs font-semibold transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5m5 5V7m5 9v-3"/></svg>
+        <span>Reports</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Edit Targets Modal -->
+  <div id="targetsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Edit Daily Targets</h3>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Calories (kcal)</label>
+          <input id="targetCalInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-emerald-400 mb-1">Protein (g)</label>
+            <input id="targetProInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-400 mb-1">Carbs (g)</label>
+            <input id="targetCarbInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-rose-400 mb-1">Fat (g)</label>
+            <input id="targetFatInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-teal-400 mb-1">Fiber (g)</label>
+            <input id="targetFiberInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-pink-400 mb-1">Sugar (g)</label>
+            <input id="targetSugarInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-orange-400 mb-1">Sat. Fat (g)</label>
+            <input id="targetSatFatInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-violet-400 mb-1">Cholesterol (mg)</label>
+            <input id="targetCholInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-sky-400 mb-1">Sodium (mg)</label>
+            <input id="targetSodiumInput" type="number" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-cyan-400 mb-1">Daily Water Target (ml)</label>
+          <input id="targetWaterInput" type="number" step="250" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-cyan-500 focus:outline-none" />
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button data-close-modal="targetsModal" class="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">Cancel</button>
+        <button id="saveTargetsBtn" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">Save Targets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Food Modal -->
+  <div id="customFoodModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Add Custom Food</h3>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Food Name</label>
+          <input id="cfName" type="text" placeholder="e.g. Besan Chilla" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Entered As</label>
+            <select id="cfUnit" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="100g">Per 100g</option>
+              <option value="piece">Per Piece / Serving</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Piece Wt (g)</label>
+            <input id="cfPieceGrams" type="number" value="100" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Kcal</label>
+            <input id="cfCal" type="number" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-emerald-400 mb-1">Pro (g)</label>
+            <input id="cfPro" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-amber-400 mb-1">Carb (g)</label>
+            <input id="cfCarb" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-rose-400 mb-1">Fat (g)</label>
+            <input id="cfFat" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-teal-400 mb-1">Fiber (g)</label>
+            <input id="cfFiber" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-pink-400 mb-1">Sugar (g)</label>
+            <input id="cfSugar" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-orange-400 mb-1">Sat. Fat (g)</label>
+            <input id="cfSatFat" type="number" step="0.1" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-violet-400 mb-1">Cholesterol (mg)</label>
+            <input id="cfChol" type="number" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-sky-400 mb-1">Sodium (mg)</label>
+            <input id="cfSodium" type="number" placeholder="0" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button data-close-modal="customFoodModal" class="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">Cancel</button>
+        <button id="saveCustomFoodBtn" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">Save Food</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Exercise Modal -->
+  <div id="customExerciseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Add Custom Exercise</h3>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Exercise Name</label>
+          <input id="ceName" type="text" placeholder="e.g. Cable Chest Fly" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-400 mb-1">Category</label>
+          <select id="ceCategory" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none">
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Legs">Legs</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Core / Abs">Core / Abs</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Athletic Fitness &amp; Performance">Athletic Fitness &amp; Performance</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button data-close-modal="customExerciseModal" class="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">Cancel</button>
+        <button id="saveCustomExerciseBtn" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-500">Save Exercise</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Replaces native confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-bold text-white">Are you sure?</h3>
+      <p id="confirmMessage" class="mt-1.5 text-xs text-zinc-400">This action cannot be undone.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="confirmCancelBtn" class="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800">Cancel</button>
+        <button id="confirmOkBtn" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-500">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DEFAULT DATA LIBRARIES
+    // =========================================================================
+    const DEFAULT_TARGETS = {
+      calories: 1950, protein: 135, carbs: 180, fat: 65,
+      fiber: 30, sugar: 50, satFat: 20, cholesterol: 300, sodium: 2300,
+      waterMl: 3000
+    };
+    const DEFAULT_BOWL_PRESETS = { small: 150, medium: 250, large: 350 };
+    const DEFAULT_PROFILE = {
+      heightCm: 175,
+      weightKg: 72,
+      age: 28,
+      gender: 'male',
+      goal: 'maintain',
+      workoutLevel: 'moderate'
+    };
+
+    // Indian food database (no fish). All macros & nutrients stored per 100g.
+    // pieceGrams indicates default weight of 1 piece/scoop/tsp.
+    const DEFAULT_FOODS = [
+      { id: 'boiled_egg', name: 'Boiled Egg (whole)', pieceGrams: 50, cal: 155, pro: 13, carb: 1.1, fat: 11, fiber: 0, sugar: 1.1, satFat: 3.3, chol: 373, sodium: 124 },
+      { id: 'egg_white', name: 'Egg White (boiled)', pieceGrams: 33, cal: 52, pro: 11, carb: 0.7, fat: 0.2, fiber: 0, sugar: 0.7, satFat: 0, chol: 0, sodium: 166 },
+      { id: 'chicken_breast', name: 'Chicken Breast (cooked)', pieceGrams: 100, cal: 165, pro: 31, carb: 0, fat: 3.6, fiber: 0, sugar: 0, satFat: 1.0, chol: 85, sodium: 74 },
+      { id: 'tandoori_chicken', name: 'Tandoori Chicken (dry/restaurant)', pieceGrams: 120, cal: 195, pro: 27, carb: 3, fat: 8.5, fiber: 0.4, sugar: 1.2, satFat: 2.5, chol: 92, sodium: 520 },
+      { id: 'chicken_curry', name: 'Chicken Curry (home-style)', pieceGrams: 150, cal: 160, pro: 16, carb: 4.5, fat: 8.5, fiber: 1.0, sugar: 1.5, satFat: 2.2, chol: 58, sodium: 420 },
+      { id: 'paneer', name: 'Paneer (cottage cheese)', pieceGrams: 50, cal: 265, pro: 18.3, carb: 3.4, fat: 20.8, fiber: 0, sugar: 2.0, satFat: 13.0, chol: 65, sodium: 22 },
+      { id: 'tofu', name: 'Boiled Tofu', pieceGrams: 100, cal: 76, pro: 8, carb: 1.9, fat: 4.8, fiber: 0.3, sugar: 0.6, satFat: 0.7, chol: 0, sodium: 7 },
+      { id: 'soya_chunks', name: 'Soya Chunks (dry)', pieceGrams: 50, cal: 345, pro: 52, carb: 33, fat: 0.5, fiber: 13.0, sugar: 4.0, satFat: 0.1, chol: 0, sodium: 12 },
+      { id: 'curd', name: 'Curd / Dahi (plain)', pieceGrams: 100, cal: 61, pro: 3.5, carb: 4.7, fat: 3.3, fiber: 0, sugar: 4.7, satFat: 2.1, chol: 13, sodium: 46 },
+      { id: 'greek_yogurt', name: 'Greek Yogurt (plain)', pieceGrams: 100, cal: 97, pro: 9, carb: 3.6, fat: 5, fiber: 0, sugar: 3.6, satFat: 2.4, chol: 15, sodium: 35 },
+      { id: 'oats_chilla', name: 'Oats Chilla (cooked)', pieceGrams: 80, cal: 170, pro: 7.5, carb: 23, fat: 5, fiber: 4.0, sugar: 1.2, satFat: 1.0, chol: 0, sodium: 290 },
+      { id: 'dalia_khichdi', name: 'Dalia Khichdi (cooked)', pieceGrams: 200, cal: 120, pro: 4.5, carb: 20, fat: 2.2, fiber: 3.5, sugar: 0.8, satFat: 0.6, chol: 0, sodium: 260 },
+      { id: 'dal_tadka', name: 'Dal (cooked tadka)', pieceGrams: 150, cal: 105, pro: 5.5, carb: 14, fat: 2.8, fiber: 4.5, sugar: 1.0, satFat: 0.8, chol: 2, sodium: 310 },
+      { id: 'roti', name: 'Whole Wheat Roti', pieceGrams: 35, cal: 297, pro: 9.8, carb: 56, fat: 3.7, fiber: 9.2, sugar: 0.6, satFat: 0.7, chol: 0, sodium: 310 },
+      { id: 'white_rice', name: 'Cooked White Rice', pieceGrams: 150, cal: 130, pro: 2.7, carb: 28, fat: 0.3, fiber: 0.4, sugar: 0.1, satFat: 0.1, chol: 0, sodium: 1 },
+      { id: 'sattu', name: 'Sattu Powder', pieceGrams: 30, cal: 360, pro: 20, carb: 60, fat: 5, fiber: 10.0, sugar: 2.5, satFat: 0.7, chol: 0, sodium: 25 },
+      { id: 'whey_protein', name: 'Whey / Chocolate Protein Powder', pieceGrams: 33, cal: 375, pro: 75, carb: 10, fat: 3.5, fiber: 2.0, sugar: 3.5, satFat: 1.8, chol: 140, sodium: 210 },
+      { id: 'seed_mix', name: 'Seed Mix (Flax/Chia/Sunflower)', pieceGrams: 15, cal: 550, pro: 20, carb: 25, fat: 42, fiber: 18.0, sugar: 2.0, satFat: 4.5, chol: 0, sodium: 20 },
+      { id: 'milk_coffee', name: 'Milk Coffee (sweet)', pieceGrams: 150, cal: 72, pro: 2.3, carb: 10, fat: 2.3, fiber: 0, sugar: 9.5, satFat: 1.4, chol: 9, sodium: 35 },
+      { id: 'black_coffee', name: 'Black Coffee (no sugar)', pieceGrams: 200, cal: 2, pro: 0.1, carb: 0, fat: 0, fiber: 0, sugar: 0, satFat: 0, chol: 0, sodium: 2 },
+      { id: 'cooking_oil', name: 'Cooking Oil / Ghee', pieceGrams: 5, cal: 900, pro: 0, carb: 0, fat: 100, fiber: 0, sugar: 0, satFat: 20, chol: 0, sodium: 0 }
+    ];
+
+    // Complete Master Exercise Database (9 Categories, Subcategories, Full List)
+    const MASTER_EXERCISE_TREE = {
+      'Chest': {
+        'Barbell': [
+          'Barbell Bench Press / Flat Barbell Bench Press',
+          'Incline Barbell Bench Press / Incline Bench Press',
+          'Decline Barbell Bench Press / Decline Bench Press',
+          'Wide-Grip Barbell Bench Press',
+          'Close-Grip Barbell Bench Press',
+          'Reverse-Grip Barbell Bench Press',
+          'Paused Barbell Bench Press',
+          'Spoto Press',
+          'Larsen Press / Feet-Up Bench Press',
+          'Guillotine Press / Neck Press',
+          'Barbell Floor Press',
+          'Incline Barbell Floor Press',
+          'Reverse-Band Barbell Bench Press',
+          'Pin Press / Rack Press',
+          'Smith Machine Barbell Bench Press',
+          'Smith Machine Incline Bench Press',
+          'Smith Machine Decline Bench Press'
+        ],
+        'Dumbbell': [
+          'Dumbbell Bench Press / Flat Dumbbell Press',
+          'Incline Dumbbell Press',
+          'Decline Dumbbell Press',
+          'Dumbbell Fly / Dumbbell Chest Fly',
+          'Incline Dumbbell Fly',
+          'Decline Dumbbell Fly',
+          'Dumbbell Squeeze Press / Hex Press',
+          'Dumbbell Floor Press',
+          'Incline Dumbbell Floor Press',
+          'Single-Arm Dumbbell Bench Press',
+          'Alternating Dumbbell Bench Press',
+          'Neutral-Grip Dumbbell Press / Hammer-Grip Dumbbell Press',
+          'Dumbbell Pullover / Chest Pullover',
+          'Incline Dumbbell Pullover',
+          'Dumbbell Crush Press',
+          'Dumbbell Around the World / Around-the-World Fly'
+        ],
+        'Cable': [
+          'Cable Crossover / Standing Cable Fly',
+          'High-to-Low Cable Fly / Decline Cable Fly',
+          'Low-to-High Cable Fly / Incline Cable Fly',
+          'Mid-to-Mid Cable Fly / Horizontal Cable Fly',
+          'Single-Arm Cable Fly',
+          'Single-Arm High-to-Low Cable Fly',
+          'Single-Arm Low-to-High Cable Fly',
+          'Cable Chest Press / Standing Cable Press',
+          'Single-Arm Cable Chest Press',
+          'Cable Bench Press',
+          'Incline Cable Chest Press',
+          'Decline Cable Chest Press',
+          'Cable Floor Press',
+          'Cable Squeeze Press',
+          'Cable Pullover',
+          'Cable Around the World',
+          'Seated Cable Chest Fly',
+          'Lying Cable Chest Fly'
+        ],
+        'Chest Machine': [
+          'Chest Press Machine / Seated Chest Press',
+          'Incline Chest Press Machine',
+          'Decline Chest Press Machine',
+          'Horizontal Chest Press Machine',
+          'Plate-Loaded Chest Press',
+          'Incline Plate-Loaded Chest Press',
+          'Decline Plate-Loaded Chest Press',
+          'Iso-Lateral Chest Press',
+          'Single-Arm Chest Press Machine',
+          'Pec Deck / Machine Chest Fly',
+          'Reverse Pec Deck Chest Fly (Chest-Focused Forward Position)',
+          'Incline Pec Deck Fly',
+          'Decline Pec Deck Fly',
+          'Dual-Action Chest Press Machine',
+          'Converging Chest Press Machine',
+          'Hammer Strength Chest Press',
+          'Hammer Strength Incline Press',
+          'Hammer Strength Decline Press',
+          'Chest Dip Machine',
+          'Assisted Chest Dip Machine'
+        ],
+        'Bodyweight': [
+          'Push-Ups / Standard Push-Ups',
+          'Wide-Grip Push-Ups / Wide Push-Ups',
+          'Incline Push-Ups',
+          'Decline Push-Ups',
+          'Diamond Push-Ups',
+          'Close-Grip Push-Ups',
+          'Archer Push-Ups',
+          'One-Arm Push-Ups',
+          'Explosive Push-Ups',
+          'Clap Push-Ups',
+          'Plyometric Push-Ups',
+          'Deficit Push-Ups',
+          'Weighted Push-Ups',
+          'Resistance-Band Push-Ups',
+          'Slow-Eccentric Push-Ups',
+          'Pause Push-Ups',
+          'Spiderman Push-Ups',
+          'Hindu Push-Ups',
+          'Chest Dips / Parallel Bar Dips',
+          'Forward-Leaning Dips / Chest-Focused Dips',
+          'Ring Push-Ups',
+          'Ring Chest Dips',
+          'Suspension Trainer Push-Ups / TRX Push-Ups',
+          'Suspension Trainer Chest Fly / TRX Chest Fly',
+          'Wall Push-Ups'
+        ],
+        'Resistance Band': [
+          'Resistance Band Chest Press',
+          'Resistance Band Incline Chest Press',
+          'Resistance Band Decline Chest Press',
+          'Resistance Band Chest Fly',
+          'Resistance Band Standing Chest Fly',
+          'Resistance Band Low-to-High Fly',
+          'Resistance Band High-to-Low Fly',
+          'Single-Arm Resistance Band Chest Press',
+          'Single-Arm Resistance Band Fly',
+          'Resistance Band Squeeze Press',
+          'Resistance Band Around the World',
+          'Resistance Band Floor Press'
+        ],
+        'Landmine & Functional': [
+          'Landmine Chest Press',
+          'Single-Arm Landmine Chest Press',
+          'Standing Landmine Press',
+          'Kneeling Landmine Chest Press',
+          'Incline Landmine Press',
+          'Landmine Floor Press',
+          'Medicine Ball Chest Pass',
+          'Medicine Ball Explosive Chest Throw',
+          'Medicine Ball Push-Up',
+          'Plyometric Medicine Ball Push-Up',
+          'Cable Standing Punch Press',
+          'Single-Arm Functional Trainer Chest Press'
+        ],
+        'Advanced & Specialised': [
+          'Isometric Chest Press',
+          'Isometric Pec Deck Hold',
+          'Isometric Dumbbell Squeeze Press',
+          'Isometric Push-Up Hold',
+          'Mechanical Drop-Set Push-Ups',
+          '1½ Rep Dumbbell Bench Press',
+          '1½ Rep Incline Dumbbell Press',
+          'Banded Barbell Bench Press',
+          'Accommodating Resistance Bench Press',
+          'Tempo Bench Press',
+          'Cluster-Set Bench Press',
+          'Bottom-Half Dumbbell Press',
+          'Top-Half Dumbbell Press'
+        ]
+      },
+      'Back': {
+        'Compound': [
+          'Deadlift / Conventional Deadlift / Standard Deadlift',
+          'Romanian Deadlift / RDL / Stiff-Leg Romanian Deadlift',
+          'Sumo Deadlift / Wide-Stance Deadlift',
+          'Rack Pull / Partial Deadlift / Block Pull',
+          'Deficit Deadlift',
+          'Snatch-Grip Deadlift',
+          'Trap Bar Deadlift / Hex Bar Deadlift',
+          'Bent-Over Barbell Row / Barbell Row / Forward-Bent Row',
+          'Pendlay Row / Dead-Stop Barbell Row',
+          'Yates Row / Underhand Barbell Row',
+          'T-Bar Row / Landmine Row',
+          'Meadows Row / Meadows Landmine Row',
+          'Chest-Supported T-Bar Row / Supported T-Bar Row',
+          'One-Arm Dumbbell Row / Single-Arm Dumbbell Row',
+          'Two-Arm Dumbbell Row / Bent-Over Dumbbell Row',
+          'Inverted Row / Australian Pull-Up / Bodyweight Row',
+          'Pull-Ups / Overhand Pull-Ups / Pronated Pull-Ups',
+          'Chin-Ups / Underhand Pull-Ups / Supinated Pull-Ups',
+          'Neutral-Grip Pull-Ups / Parallel-Grip Pull-Ups',
+          'Wide-Grip Pull-Ups',
+          'Close-Grip Pull-Ups',
+          'Weighted Pull-Ups',
+          'Lat Pulldown / Cable Lat Pulldown / Front Lat Pulldown',
+          'Wide-Grip Lat Pulldown',
+          'Close-Grip Lat Pulldown',
+          'Reverse-Grip Lat Pulldown / Underhand Lat Pulldown',
+          'Neutral-Grip Lat Pulldown',
+          'Single-Arm Lat Pulldown / Unilateral Lat Pulldown',
+          'Seated Cable Row / Cable Row / Low Cable Row',
+          'Close-Grip Seated Cable Row',
+          'Wide-Grip Seated Cable Row',
+          'Single-Arm Cable Row / Unilateral Cable Row',
+          'Machine Row / Seated Machine Row',
+          'Chest-Supported Machine Row',
+          'Iso-Lateral Row / Independent Arm Machine Row',
+          'Hammer Strength Row',
+          'Smith Machine Bent-Over Row / Smith Machine Row'
+        ],
+        'Isolation': [
+          'Straight-Arm Pulldown / Cable Straight-Arm Pulldown',
+          'Rope Straight-Arm Pulldown',
+          'Single-Arm Straight-Arm Pulldown',
+          'Dumbbell Pullover / Lying Dumbbell Pullover',
+          'Cable Pullover / Standing Cable Pullover',
+          'Machine Pullover / Nautilus Pullover',
+          'Cable Lat Prayer / Kneeling Cable Pullover',
+          'Reverse Cable Fly / Cable Rear Delt Fly',
+          'Reverse Pec Deck / Rear Delt Machine Fly',
+          'Bent-Over Reverse Dumbbell Fly / Rear Delt Dumbbell Fly',
+          'Incline Bench Reverse Fly / Chest-Supported Reverse Fly',
+          'Prone Y Raise / Incline Y Raise',
+          'Prone T Raise / Incline T Raise',
+          'Prone W Raise / Incline W Raise',
+          'Dumbbell Shrugs / Standing Dumbbell Shrugs',
+          'Barbell Shrugs / Standing Barbell Shrugs',
+          'Smith Machine Shrugs',
+          'Cable Shrugs / Standing Cable Shrugs',
+          'Behind-the-Back Shrugs / Behind-the-Back Barbell Shrugs',
+          'Machine Shrugs'
+        ],
+        'Lower Back': [
+          'Back Extension / Hyperextension / 45-Degree Back Extension',
+          'Weighted Back Extension',
+          'Reverse Hyperextension / Reverse Hyper',
+          'Roman Chair Back Extension',
+          'GHD Back Extension / Glute-Ham Developer Back Extension',
+          'Superman Hold / Superman Exercise',
+          'Superman Raises / Prone Back Extension',
+          'Bird Dog / Quadruped Opposite Arm-Leg Raise',
+          'Good Morning / Barbell Good Morning',
+          'Seated Good Morning',
+          'Cable Good Morning',
+          'Reverse Plank',
+          'Quadruped Back Extension',
+          'Sorensen Hold / Biering-Sorensen Hold'
+        ],
+        'Cable Machine': [
+          'Kneeling Lat Pulldown',
+          'Half-Kneeling Single-Arm Lat Pulldown',
+          'High Cable Row / High Pulley Row',
+          'Low Cable Row / Low Pulley Row',
+          'Standing Cable Row',
+          'Standing Single-Arm Cable Row',
+          'High-to-Low Cable Row',
+          'Low-to-High Cable Row',
+          'Wide-Grip Cable Row',
+          'Reverse-Grip Cable Row',
+          'Rope Face Pull / Cable Face Pull',
+          'Face Pull with External Rotation',
+          'Cable Rear Delt Row',
+          'Cable Lat Sweep / Cable Lat Pullover'
+        ],
+        'Machine-Based': [
+          'Plate-Loaded Lat Pulldown',
+          'Assisted Pull-Up Machine / Assisted Chin-Up Machine',
+          'Vertical Traction Machine / Lat Pulldown Machine',
+          'Seated Row Machine',
+          'Chest-Supported Row Machine',
+          'Incline Row Machine',
+          'High Row Machine',
+          'Low Row Machine',
+          'Diverging Lat Pulldown Machine',
+          'Unilateral Lat Pulldown Machine',
+          'Reverse Fly Machine',
+          'Back Extension Machine',
+          'Rotary Torso Machine'
+        ],
+        'Bodyweight & Functional': [
+          'Scapular Pull-Ups / Scapular Hangs',
+          'Dead Hang / Passive Hang',
+          'Active Hang / Shoulder-Engaged Hang',
+          'Towel Pull-Ups',
+          'Archer Pull-Ups',
+          'Commando Pull-Ups',
+          'L-Sit Pull-Ups',
+          'Negative Pull-Ups / Eccentric Pull-Ups',
+          'Band-Assisted Pull-Ups',
+          'Resistance Band Rows',
+          'Resistance Band Lat Pulldown',
+          'Resistance Band Straight-Arm Pulldown',
+          'Resistance Band Face Pull',
+          'TRX Row / Suspension Trainer Row',
+          'TRX Inverted Row',
+          'Renegade Row / Plank Dumbbell Row',
+          'Gorilla Row / Alternating Dumbbell Row',
+          'Seal Row / Prone Barbell Row',
+          'Inverted Ring Row / Ring Row'
+        ]
+      },
+      'Legs': {
+        'Quadriceps': [
+          'Barbell Back Squat / Back Squat',
+          'Barbell Front Squat / Front Squat',
+          'Goblet Squat / Dumbbell Goblet Squat',
+          'Dumbbell Squat',
+          'Smith Machine Squat',
+          'Hack Squat / Hack Machine Squat',
+          'Pendulum Squat',
+          'Zercher Squat',
+          'Box Squat',
+          'Pause Squat',
+          'Tempo Squat',
+          'Sumo Squat',
+          'Heels Elevated Squat / Cyclist Squat',
+          'Leg Press / Machine Leg Press',
+          '45-Degree Leg Press / Incline Leg Press',
+          'Horizontal Leg Press / Seated Leg Press',
+          'Single-Leg Leg Press / Unilateral Leg Press',
+          'Bulgarian Split Squat / Rear Foot Elevated Split Squat',
+          'Dumbbell Split Squat',
+          'Smith Machine Split Squat',
+          'Walking Lunges / Dumbbell Walking Lunges',
+          'Forward Lunges / Front Lunges',
+          'Reverse Lunges / Backward Lunges',
+          'Stationary Lunges / Static Lunges',
+          'Smith Machine Lunges',
+          'Barbell Lunges',
+          'Dumbbell Lunges',
+          'Lateral Lunges / Side Lunges',
+          'Curtsy Lunges',
+          'Deficit Reverse Lunges',
+          'Step-Ups / Box Step-Ups',
+          'Dumbbell Step-Ups',
+          'Smith Machine Step-Ups',
+          'Sissy Squats',
+          'Spanish Squats',
+          'Pistol Squats / Single-Leg Squats',
+          'Assisted Pistol Squats',
+          'Wall Sits / Wall Squats',
+          'Leg Extension / Machine Leg Extension',
+          'Single-Leg Leg Extension / Unilateral Leg Extension',
+          'Cable Leg Extension',
+          'Resistance Band Leg Extension'
+        ],
+        'Hamstrings': [
+          'Romanian Deadlift / RDL',
+          'Barbell Romanian Deadlift',
+          'Dumbbell Romanian Deadlift',
+          'Smith Machine Romanian Deadlift',
+          'Single-Leg Romanian Deadlift / Single-Leg RDL',
+          'Stiff-Leg Deadlift / Straight-Leg Deadlift',
+          'Barbell Deadlift / Conventional Deadlift',
+          'Sumo Deadlift',
+          'Trap Bar Deadlift / Hex Bar Deadlift',
+          'Deficit Deadlift',
+          'Good Mornings / Barbell Good Mornings',
+          'Dumbbell Good Mornings',
+          'Cable Pull-Through',
+          'Kettlebell Swing',
+          'Lying Leg Curl / Prone Leg Curl',
+          'Seated Leg Curl',
+          'Standing Leg Curl',
+          'Single-Leg Standing Leg Curl',
+          'Single-Leg Lying Leg Curl',
+          'Single-Leg Seated Leg Curl',
+          'Cable Hamstring Curl / Standing Cable Leg Curl',
+          'Nordic Hamstring Curl / Nordic Curl',
+          'Glute Ham Raise / GHR',
+          'Assisted Nordic Curl',
+          'Stability Ball Hamstring Curl / Swiss Ball Leg Curl',
+          'Slider Hamstring Curl / Sliding Leg Curl',
+          'Resistance Band Hamstring Curl',
+          'Reverse Hyperextension',
+          'Razor Curl',
+          'Banded Good Morning'
+        ],
+        'Glutes': [
+          'Barbell Hip Thrust / Hip Thrust',
+          'Smith Machine Hip Thrust',
+          'Dumbbell Hip Thrust',
+          'Machine Hip Thrust',
+          'Single-Leg Hip Thrust',
+          'Glute Bridge / Floor Glute Bridge',
+          'Barbell Glute Bridge',
+          'Dumbbell Glute Bridge',
+          'Single-Leg Glute Bridge',
+          'Frog Pumps',
+          'Banded Glute Bridge',
+          'Cable Glute Kickback / Cable Donkey Kick',
+          'Standing Cable Kickback',
+          'Kneeling Cable Kickback',
+          'Machine Glute Kickback',
+          'Resistance Band Glute Kickback',
+          'Quadruped Donkey Kicks / Donkey Kicks',
+          'Fire Hydrants',
+          'Banded Fire Hydrants',
+          'Cable Hip Extension',
+          'Hip Extension Machine',
+          '45-Degree Back Extension / Hyperextension',
+          'Glute-Focused Back Extension',
+          'Frog Squat',
+          'Banded Lateral Walk / Monster Walk',
+          'Glute Drive Machine',
+          'Kneeling Hip Thrust'
+        ],
+        'Hip Abductors': [
+          'Seated Hip Abduction / Hip Abduction Machine',
+          'Standing Cable Hip Abduction',
+          'Standing Hip Abduction',
+          'Side-Lying Hip Abduction / Side Leg Raises',
+          'Cable Side Leg Raises',
+          'Resistance Band Hip Abduction',
+          'Banded Lateral Walk / Lateral Band Walk',
+          'Monster Walk',
+          'Clamshells / Side-Lying Clamshells',
+          'Banded Clamshells',
+          'Side Plank Hip Abduction',
+          'Standing Banded Hip Abduction',
+          'Quadruped Hip Abduction',
+          'Lateral Step-Ups'
+        ],
+        'Hip Adductors': [
+          'Seated Hip Adduction / Hip Adduction Machine',
+          'Standing Cable Hip Adduction',
+          'Standing Hip Adduction',
+          'Side-Lying Hip Adduction',
+          'Cable Inner Thigh Pull',
+          'Resistance Band Hip Adduction',
+          'Copenhagen Plank',
+          'Copenhagen Hip Adduction',
+          'Wide-Stance Goblet Squat',
+          'Cossack Squat',
+          'Sliding Lateral Lunge',
+          'Adductor Squeeze / Ball Squeeze',
+          'Isometric Adductor Squeeze',
+          'Machine Adductor Squeeze'
+        ],
+        'Calves': [
+          'Standing Calf Raise / Standing Machine Calf Raise',
+          'Seated Calf Raise / Seated Machine Calf Raise',
+          'Smith Machine Calf Raise',
+          'Barbell Standing Calf Raise',
+          'Dumbbell Standing Calf Raise',
+          'Single-Leg Calf Raise',
+          'Single-Leg Standing Calf Raise',
+          'Leg Press Calf Raise',
+          'Donkey Calf Raise',
+          'Bent-Knee Calf Raise',
+          'Straight-Leg Calf Raise',
+          'Calf Raises on a Step',
+          'Bodyweight Calf Raise',
+          'Resistance Band Calf Raise',
+          'Cable Calf Raise',
+          'Hack Squat Calf Raise',
+          'Tibialis-Calf Combo Raise'
+        ],
+        'Tibialis Anterior': [
+          'Tibialis Raise / Tibialis Anterior Raise',
+          'Wall Tibialis Raise',
+          'Seated Tibialis Raise',
+          'Standing Tibialis Raise',
+          'Tibialis Raise Machine',
+          'Resistance Band Dorsiflexion',
+          'Cable Dorsiflexion',
+          'Heel Walks',
+          'Toe Raises',
+          'Weighted Tibialis Raise'
+        ],
+        'Compound / Full-Leg': [
+          'Thrusters / Squat to Overhead Press',
+          'Dumbbell Squat to Press',
+          'Sled Push / Prowler Push',
+          'Sled Pull / Prowler Drag',
+          "Farmer's Walk / Farmer's Carry",
+          'Sandbag Squat',
+          'Sandbag Lunges',
+          'Bear Hug Squat',
+          'Wall Ball Squat / Medicine Ball Squat',
+          'Jump Squats',
+          'Box Jumps',
+          'Broad Jumps',
+          'Skater Squats'
+        ]
+      },
+      'Shoulders': {
+        'Shoulder Press': [
+          'Barbell Shoulder Press / Military Press / Overhead Press',
+          'Seated Barbell Shoulder Press',
+          'Standing Barbell Shoulder Press',
+          'Behind-the-Neck Press / Behind-the-Neck Shoulder Press',
+          'Seated Dumbbell Shoulder Press',
+          'Standing Dumbbell Shoulder Press',
+          'Arnold Press / Arnold Dumbbell Press',
+          'Alternating Dumbbell Shoulder Press',
+          'Single-Arm Dumbbell Shoulder Press',
+          'Neutral-Grip Dumbbell Shoulder Press',
+          'Z Press / Seated Floor Press',
+          'Bradford Press / Rainbow Press',
+          'Push Press / Barbell Push Press',
+          'Dumbbell Push Press',
+          'Smith Machine Shoulder Press',
+          'Seated Smith Machine Shoulder Press',
+          'Behind-the-Neck Smith Machine Press',
+          'Machine Shoulder Press / Seated Shoulder Press Machine',
+          'Plate-Loaded Shoulder Press',
+          'Hammer Strength Shoulder Press',
+          'Iso-Lateral Shoulder Press',
+          'Single-Arm Machine Shoulder Press',
+          'Landmine Shoulder Press',
+          'Single-Arm Landmine Press',
+          'Half-Kneeling Landmine Press',
+          'Viking Press',
+          'Log Press',
+          'Kettlebell Overhead Press',
+          'Single-Arm Kettlebell Press',
+          'Double Kettlebell Press',
+          'Bottoms-Up Kettlebell Press',
+          'Pin Press / Rack Shoulder Press'
+        ],
+        'Front Delt': [
+          'Dumbbell Front Raise / Front Dumbbell Raise',
+          'Alternating Dumbbell Front Raise',
+          'Single-Arm Dumbbell Front Raise',
+          'Seated Dumbbell Front Raise',
+          'Incline Dumbbell Front Raise',
+          'Incline Bench Front Raise',
+          'Barbell Front Raise',
+          'EZ-Bar Front Raise',
+          'Plate Front Raise / Weight Plate Raise',
+          'Single-Arm Plate Front Raise',
+          'Cable Front Raise',
+          'Single-Arm Cable Front Raise',
+          'Dual Cable Front Raise',
+          'Rope Cable Front Raise',
+          'Cable Front Raise with Straight Bar',
+          'Cable Front Raise with EZ Bar',
+          'Low Pulley Front Raise',
+          'Resistance Band Front Raise',
+          'Alternating Resistance Band Front Raise',
+          'Smith Machine Front Raise',
+          'Machine Front Raise',
+          'Lever Front Raise',
+          'Incline Cable Front Raise',
+          'Landmine Front Raise',
+          'Landmine Rainbow Raise',
+          'Kettlebell Front Raise',
+          'Cross-Body Dumbbell Front Raise',
+          'Hammer Grip Front Raise'
+        ],
+        'Side Delt': [
+          'Dumbbell Lateral Raise / Side Lateral Raise',
+          'Standing Dumbbell Lateral Raise',
+          'Seated Dumbbell Lateral Raise',
+          'Single-Arm Dumbbell Lateral Raise',
+          'Alternating Dumbbell Lateral Raise',
+          'Leaning Dumbbell Lateral Raise',
+          'Incline Bench Lateral Raise',
+          'Lying Side Lateral Raise',
+          'Behind-the-Back Dumbbell Lateral Raise',
+          'Partial Dumbbell Lateral Raise',
+          'Cheat Lateral Raise',
+          'Dumbbell Lateral Raise with Hold',
+          'Cable Lateral Raise',
+          'Single-Arm Cable Lateral Raise',
+          'Behind-the-Body Cable Lateral Raise',
+          'Cable Leaning Lateral Raise',
+          'Seated Cable Lateral Raise',
+          'Dual Cable Lateral Raise',
+          'Cross-Body Cable Lateral Raise',
+          'Cable Lateral Raise with Cuff Attachment',
+          'Cable Lateral Raise with D-Handle',
+          'Cable Lateral Raise with Rope',
+          'Machine Lateral Raise / Lateral Raise Machine',
+          'Seated Lateral Raise Machine',
+          'Single-Arm Lateral Raise Machine',
+          'Plate-Loaded Lateral Raise',
+          'Resistance Band Lateral Raise',
+          'Single-Arm Resistance Band Lateral Raise',
+          'Seated Resistance Band Lateral Raise',
+          'Smith Machine Lateral Raise',
+          'Landmine Lateral Raise',
+          'Kettlebell Lateral Raise',
+          'Lying Cable Lateral Raise',
+          'Incline Cable Lateral Raise',
+          'Isometric Lateral Raise Hold'
+        ],
+        'Rear Delt': [
+          'Bent-Over Dumbbell Reverse Fly / Bent-Over Rear Delt Fly',
+          'Standing Dumbbell Reverse Fly',
+          'Seated Dumbbell Reverse Fly',
+          'Chest-Supported Dumbbell Reverse Fly',
+          'Incline Bench Rear Delt Fly',
+          'Lying Incline Reverse Fly',
+          'Single-Arm Dumbbell Reverse Fly',
+          'Alternating Dumbbell Reverse Fly',
+          'Dumbbell Rear Delt Row',
+          'Wide-Grip Dumbbell Rear Delt Row',
+          'Cable Reverse Fly / Cable Rear Delt Fly',
+          'Standing Cable Reverse Fly',
+          'Seated Cable Reverse Fly',
+          'Single-Arm Cable Reverse Fly',
+          'Cross-Body Cable Reverse Fly',
+          'Bent-Over Cable Reverse Fly',
+          'High Cable Reverse Fly',
+          'Low Cable Reverse Fly',
+          'Cable Rear Delt Crossover',
+          'Cable Rear Delt Pull-Apart',
+          'Rope Face Pull / Cable Face Pull',
+          'High Cable Face Pull',
+          'Face Pull with External Rotation',
+          'Resistance Band Face Pull',
+          'Resistance Band Pull-Apart',
+          'Band Rear Delt Fly',
+          'Machine Reverse Fly / Reverse Pec Deck',
+          'Rear Delt Machine Fly',
+          'Seated Reverse Fly Machine',
+          'Single-Arm Reverse Pec Deck',
+          'Plate-Loaded Rear Delt Fly',
+          'Smith Machine Rear Delt Row',
+          'Barbell Rear Delt Row',
+          'Wide-Grip Bent-Over Barbell Row',
+          'Incline Bench Barbell Rear Delt Row',
+          'Landmine Rear Delt Row',
+          'TRX Reverse Fly',
+          'Suspension Trainer Rear Delt Fly',
+          'Inverted Rear Delt Row',
+          'Prone Rear Delt Raise'
+        ],
+        'Upright Row': [
+          'Barbell Upright Row',
+          'EZ-Bar Upright Row',
+          'Dumbbell Upright Row',
+          'Single-Arm Dumbbell Upright Row',
+          'Cable Upright Row',
+          'Rope Cable Upright Row',
+          'Straight-Bar Cable Upright Row',
+          'Smith Machine Upright Row',
+          'Resistance Band Upright Row',
+          'Kettlebell Upright Row',
+          'Wide-Grip Upright Row',
+          'Close-Grip Upright Row',
+          'Landmine Upright Row',
+          'Dual Dumbbell Upright Row',
+          'Plate Upright Row'
+        ],
+        'Shrugs': [
+          'Barbell Shrugs / Barbell Shoulder Shrugs',
+          'Behind-the-Back Barbell Shrugs',
+          'Dumbbell Shrugs',
+          'Seated Dumbbell Shrugs',
+          'Single-Arm Dumbbell Shrugs',
+          'Smith Machine Shrugs',
+          'Machine Shrugs',
+          'Hammer Strength Shrugs',
+          'Cable Shrugs',
+          'Behind-the-Back Cable Shrugs',
+          'Rope Cable Shrugs',
+          'Kettlebell Shrugs',
+          'Trap Bar Shrugs / Hex Bar Shrugs',
+          'Overhead Shrugs',
+          'Incline Bench Dumbbell Shrugs',
+          'Snatch-Grip Barbell Shrugs',
+          "Farmer's Carry / Farmer's Walk",
+          "Dumbbell Farmer's Carry",
+          "Trap Bar Farmer's Carry",
+          "Barbell Farmer's Carry"
+        ],
+        'Rotator Cuff': [
+          'Dumbbell External Rotation',
+          'Side-Lying Dumbbell External Rotation',
+          'Seated Dumbbell External Rotation',
+          'Standing Cable External Rotation',
+          'Single-Arm Cable External Rotation',
+          'Cable External Rotation at 90 Degrees',
+          'Resistance Band External Rotation',
+          'Banded External Rotation at 90 Degrees',
+          'Dumbbell Internal Rotation',
+          'Cable Internal Rotation',
+          'Resistance Band Internal Rotation',
+          'Side-Lying Internal Rotation',
+          'Cuban Rotation',
+          'Dumbbell Cuban Press',
+          'Cable Cuban Rotation',
+          'Prone External Rotation',
+          'Prone Y Raise',
+          'Prone T Raise',
+          'Prone W Raise',
+          'Shoulder W Raise',
+          'Banded No-Money Drill',
+          'Shoulder Dislocates / Band Pass-Throughs',
+          'Banded Shoulder Rotation',
+          'Scaption Raise / Scapular Plane Raise',
+          'Full Can Raise',
+          'Empty Can Raise',
+          'Isometric External Rotation',
+          'Isometric Internal Rotation'
+        ],
+        'Bodyweight & Functional': [
+          'Pike Push-Up',
+          'Elevated Pike Push-Up',
+          'Decline Pike Push-Up',
+          'Wall Handstand Hold',
+          'Wall Handstand Push-Up',
+          'Freestanding Handstand Push-Up',
+          'Box Pike Push-Up',
+          'Shoulder Taps / Plank Shoulder Taps',
+          'Elevated Shoulder Taps',
+          'Bear Crawl',
+          'Crab Walk',
+          'Inchworm',
+          'Hindu Push-Up / Dive Bomber Push-Up',
+          'Wall Walk',
+          'Handstand Hold',
+          'Handstand Shoulder Shrugs',
+          'Planche Lean',
+          'Planche Push-Up',
+          'Ring Shoulder Press',
+          'Ring Pike Push-Up',
+          'TRX Pike',
+          'TRX Y Raise',
+          'TRX T Raise',
+          'TRX I Raise',
+          'Scapular Push-Up',
+          'Quadruped Shoulder Taps',
+          'Plank to Downward Dog',
+          'Downward Dog Push-Up'
+        ],
+        'Cable & Machine': [
+          'Cable Shoulder Press',
+          'Single-Arm Cable Shoulder Press',
+          'Seated Cable Shoulder Press',
+          'Dual Cable Shoulder Press',
+          'Cable Arnold Press',
+          'Cable Front-to-Side Raise',
+          'Cable Y Raise',
+          'Single-Arm Cable Y Raise',
+          'Cable T Raise',
+          'Cable W Raise',
+          'Cable Scaption Raise',
+          'Cable External Rotation',
+          'Cable Internal Rotation',
+          'Cable Shoulder Flexion',
+          'Cable Shoulder Abduction',
+          'Machine Shoulder Abduction',
+          'Machine Shoulder Flexion',
+          'Machine Rear Delt Fly',
+          'Machine Shoulder Rotation',
+          'Machine Overhead Press'
+        ],
+        'Olympic & Advanced': [
+          'Barbell Snatch',
+          'Power Snatch',
+          'Hang Snatch',
+          'Muscle Snatch',
+          'Snatch Balance',
+          'Overhead Squat',
+          'Barbell Clean and Press',
+          'Clean and Jerk',
+          'Split Jerk',
+          'Push Jerk',
+          'Power Jerk',
+          'Dumbbell Snatch',
+          'Kettlebell Snatch',
+          'Kettlebell Clean and Press',
+          'Turkish Get-Up',
+          'Single-Arm Overhead Carry',
+          "Waiter's Carry",
+          'Overhead Barbell Carry',
+          'Overhead Dumbbell Carry',
+          'Overhead Plate Carry',
+          'Overhead Kettlebell Carry',
+          'Bottoms-Up Kettlebell Carry',
+          'Landmine Press Rotation',
+          'Landmine Rainbow'
+        ]
+      },
+      'Biceps': {
+        'Barbell': [
+          'Barbell Biceps Curl / Standing Barbell Curl / Straight Bar Curl',
+          'EZ Bar Curl / EZ Bar Biceps Curl / W-Bar Curl',
+          'Wide-Grip Barbell Curl',
+          'Close-Grip Barbell Curl / Narrow-Grip Barbell Curl',
+          'Reverse Barbell Curl / Pronated Barbell Curl',
+          'EZ Bar Reverse Curl',
+          'Barbell Drag Curl / Drag Biceps Curl',
+          'Barbell Cheat Curl',
+          'Barbell Preacher Curl / Scott Curl',
+          'EZ Bar Preacher Curl',
+          'Reverse-Grip Preacher Curl',
+          'Seated Barbell Curl',
+          'Seated EZ Bar Curl',
+          'Incline Barbell Curl',
+          'Spider Barbell Curl',
+          'Lying Barbell Curl',
+          'Lying EZ Bar Curl',
+          'Barbell 21s / Biceps 21s',
+          'Barbell Partial Curl',
+          'Barbell Concentration Curl'
+        ],
+        'Dumbbell': [
+          'Standing Dumbbell Biceps Curl',
+          'Alternating Dumbbell Curl / Alternating Biceps Curl',
+          'Simultaneous Dumbbell Curl / Double Dumbbell Curl',
+          'Seated Dumbbell Curl',
+          'Alternating Seated Dumbbell Curl',
+          'Incline Dumbbell Curl',
+          'Incline Alternating Dumbbell Curl',
+          'Hammer Curl / Neutral-Grip Dumbbell Curl',
+          'Alternating Hammer Curl',
+          'Cross-Body Hammer Curl / Across-the-Body Hammer Curl',
+          'Seated Hammer Curl',
+          'Incline Hammer Curl',
+          'Reverse Dumbbell Curl / Pronated Dumbbell Curl',
+          'Alternating Reverse Dumbbell Curl',
+          'Zottman Curl',
+          'Concentration Curl / Seated Concentration Curl',
+          'Standing Concentration Curl',
+          'Preacher Dumbbell Curl / Single-Arm Preacher Curl',
+          'Incline Concentration Curl',
+          'Spider Dumbbell Curl / Prone Dumbbell Curl',
+          'Dumbbell Drag Curl',
+          'Dumbbell Waiter Curl',
+          'Dumbbell Twist Curl / Supinating Dumbbell Curl',
+          'Dumbbell Pinwheel Curl',
+          'Dumbbell Cross-Body Curl',
+          'Dumbbell Bayesian Curl',
+          'Dumbbell Floor Curl',
+          'Dumbbell 21s',
+          'Dumbbell Partial Curl',
+          'Dumbbell Cheat Curl',
+          'Dumbbell Hammer Preacher Curl',
+          'Seated Incline Dumbbell Spider Curl'
+        ],
+        'Cable Machine': [
+          'Standing Cable Biceps Curl / Cable Curl',
+          'Straight Bar Cable Curl',
+          'EZ Bar Cable Curl',
+          'Wide-Grip Cable Curl',
+          'Close-Grip Cable Curl',
+          'Reverse Cable Curl',
+          'Cable Hammer Curl / Rope Hammer Curl',
+          'Single-Arm Cable Curl',
+          'Alternating Cable Curl',
+          'Dual Cable Biceps Curl',
+          'High Cable Curl / Double Biceps Cable Curl',
+          'Overhead Cable Curl',
+          'Single-Arm Overhead Cable Curl',
+          'Low Cable Curl',
+          'Cable Preacher Curl',
+          'Single-Arm Cable Preacher Curl',
+          'Cable Concentration Curl',
+          'Cable Bayesian Curl / Behind-the-Body Cable Curl',
+          'Cable Drag Curl',
+          'Cable Spider Curl',
+          'Seated Cable Curl',
+          'Kneeling Cable Curl',
+          'Cable Reverse-Grip Curl',
+          'Cable Rope Curl',
+          'Cable Curl 21s',
+          'Cable Partial Curl',
+          'Cable Waiter Curl',
+          'Cross-Body Cable Curl',
+          'Cable Supinating Curl'
+        ],
+        'Preacher & Machines': [
+          'Machine Preacher Curl / Preacher Curl Machine',
+          'Single-Arm Machine Preacher Curl',
+          'Seated Biceps Curl Machine / Selectorized Biceps Curl',
+          'Standing Biceps Curl Machine',
+          'Plate-Loaded Biceps Curl Machine',
+          'Iso-Lateral Biceps Curl Machine',
+          'Single-Arm Biceps Curl Machine',
+          'Dual-Arm Biceps Curl Machine',
+          'Hammer Strength Biceps Curl',
+          'Machine Reverse Curl',
+          'Machine Hammer Curl',
+          'Machine Concentration Curl',
+          'Cable-Driven Biceps Curl Machine'
+        ],
+        'Resistance Band & Bodyweight': [
+          'Standing Resistance Band Biceps Curl',
+          'Alternating Resistance Band Curl',
+          'Seated Resistance Band Curl',
+          'Single-Arm Resistance Band Curl',
+          'Resistance Band Hammer Curl',
+          'Resistance Band Reverse Curl',
+          'Resistance Band Preacher Curl',
+          'Resistance Band Concentration Curl',
+          'Resistance Band Drag Curl',
+          'Resistance Band Overhead Curl',
+          'Resistance Band Bayesian Curl',
+          'Chin-Ups / Underhand Grip Pull-Ups',
+          'Close-Grip Chin-Ups',
+          'Weighted Chin-Ups',
+          'Assisted Chin-Ups',
+          'Negative Chin-Ups / Eccentric Chin-Ups',
+          'Isometric Chin-Up Hold',
+          'Flexed Arm Hang',
+          'Inverted Rows / Bodyweight Rows',
+          'Underhand Inverted Rows',
+          'Suspension Trainer Biceps Curl / TRX Biceps Curl',
+          'TRX Supinated Biceps Curl',
+          'TRX Hammer Curl',
+          'Ring Biceps Curl / Gymnastic Ring Curl',
+          'Towel Chin-Ups',
+          'Towel Grip Inverted Rows'
+        ],
+        'Specialised & Advanced': [
+          'Mechanical Drop Set Biceps Curl',
+          'Biceps 21s / 7-7-7 Curl',
+          'Biceps Triple-Set Curl',
+          'Biceps Isometric Hold',
+          'Biceps Partial Reps',
+          'Biceps Pulse Curl',
+          'Slow Eccentric Biceps Curl / Negative Curl',
+          'Tempo Biceps Curl',
+          'One-and-a-Half Rep Biceps Curl',
+          'Biceps Drop Set Curl',
+          'Biceps Rest-Pause Curl',
+          'Biceps Giant Set'
+        ]
+      },
+      'Triceps': {
+        'Barbell & EZ-Bar': [
+          'Barbell Skull Crushers / Lying Barbell Triceps Extension',
+          'EZ-Bar Skull Crushers / EZ-Bar Lying Triceps Extension',
+          'Close-Grip Barbell Bench Press',
+          'Reverse-Grip Close-Grip Bench Press',
+          'Incline Barbell Triceps Extension',
+          'Decline Barbell Triceps Extension',
+          'Standing Barbell Overhead Triceps Extension',
+          'Seated Barbell Overhead Triceps Extension',
+          'Behind-the-Head Barbell Triceps Extension',
+          'JM Press / JM Bench Press',
+          'Barbell Floor Press (Triceps Focus)',
+          'Reverse-Grip Barbell Bench Press (Triceps Focus)',
+          'EZ-Bar Close-Grip Bench Press',
+          'EZ-Bar Overhead Triceps Extension',
+          'Seated EZ-Bar Overhead Triceps Extension',
+          'Standing EZ-Bar Overhead Triceps Extension',
+          'EZ-Bar Reverse-Grip Triceps Extension',
+          'EZ-Bar Incline Triceps Extension',
+          'EZ-Bar Decline Triceps Extension',
+          'EZ-Bar Rolling Triceps Extension'
+        ],
+        'Dumbbell': [
+          'Dumbbell Skull Crushers / Lying Dumbbell Triceps Extension',
+          'Single-Arm Dumbbell Skull Crusher',
+          'Incline Dumbbell Triceps Extension',
+          'Decline Dumbbell Triceps Extension',
+          'Standing Dumbbell Overhead Triceps Extension',
+          'Seated Dumbbell Overhead Triceps Extension',
+          'Single-Arm Dumbbell Overhead Triceps Extension',
+          'Two-Hand Dumbbell Overhead Triceps Extension',
+          'Dumbbell Kickbacks / Triceps Kickbacks',
+          'Single-Arm Dumbbell Kickbacks',
+          'Bent-Over Dumbbell Triceps Kickbacks',
+          'Cross-Body Dumbbell Triceps Extension',
+          'Lying Dumbbell Cross-Body Triceps Extension',
+          'Dumbbell Tate Press',
+          'Dumbbell Close-Grip Floor Press',
+          'Dumbbell Close-Grip Bench Press',
+          'Dumbbell Rolling Triceps Extension',
+          'Dumbbell JM Press'
+        ],
+        'Cable': [
+          'Cable Triceps Pushdown / Cable Triceps Pressdown',
+          'Straight-Bar Cable Pushdown',
+          'V-Bar Cable Pushdown',
+          'Rope Triceps Pushdown / Rope Pressdown',
+          'Reverse-Grip Cable Pushdown / Underhand Cable Pushdown',
+          'Single-Arm Cable Pushdown',
+          'Single-Arm Reverse-Grip Cable Pushdown',
+          'Cross-Body Cable Triceps Extension',
+          'Single-Arm Cross-Body Cable Extension',
+          'Cable Overhead Triceps Extension',
+          'Rope Overhead Triceps Extension',
+          'Single-Arm Cable Overhead Triceps Extension',
+          'Dual-Arm Cable Overhead Triceps Extension',
+          'Cable Skull Crushers / Cable Lying Triceps Extension',
+          'High-Pulley Cable Triceps Extension',
+          'Low-Pulley Cable Triceps Extension',
+          'Cable Kickbacks / Cable Triceps Kickbacks',
+          'Single-Arm Cable Kickbacks',
+          'Bent-Over Cable Triceps Extension',
+          'Reverse Cable Triceps Extension',
+          'Cable Cross-Body Kickbacks',
+          'Cable Rope Lying Triceps Extension',
+          'Cable JM Press',
+          'Cable Triceps Press'
+        ],
+        'Machines & Smith Machine': [
+          'Triceps Extension Machine / Seated Triceps Extension Machine',
+          'Seated Dip Machine / Machine Triceps Dip',
+          'Assisted Triceps Dip Machine',
+          'Cable Triceps Pushdown Machine',
+          'Overhead Triceps Extension Machine',
+          'Plate-Loaded Triceps Extension Machine',
+          'Selectorized Triceps Press Machine',
+          'Iso-Lateral Triceps Extension Machine',
+          'Smith Machine Close-Grip Bench Press',
+          'Smith Machine Close-Grip Incline Bench Press',
+          'Smith Machine Close-Grip Decline Bench Press',
+          'Smith Machine JM Press',
+          'Smith Machine Floor Press (Triceps Focus)',
+          'Smith Machine Skull Crushers',
+          'Smith Machine Overhead Triceps Extension'
+        ],
+        'Bodyweight': [
+          'Triceps Dips / Parallel Bar Dips',
+          'Bench Dips / Triceps Bench Dips',
+          'Weighted Bench Dips',
+          'Weighted Parallel Bar Dips',
+          'Close-Grip Push-Ups / Narrow-Grip Push-Ups',
+          'Diamond Push-Ups / Triangle Push-Ups',
+          'Reverse-Grip Push-Ups',
+          'Decline Close-Grip Push-Ups',
+          'Incline Close-Grip Push-Ups',
+          'Wall Triceps Push-Ups',
+          'Bodyweight Triceps Extensions / Bodyweight Skull Crushers',
+          'Incline Bodyweight Triceps Extensions',
+          'Ring Triceps Extensions',
+          'Ring Dips / Gymnastic Ring Dips',
+          'Archer Push-Ups (Triceps Focus)',
+          'Tiger Bend Push-Ups',
+          'Korean Dips',
+          'Pike Push-Ups (Triceps Focus)'
+        ],
+        'Landmine & Other': [
+          'Landmine Close-Grip Press',
+          'Landmine JM Press',
+          'Landmine Overhead Triceps Extension',
+          'Resistance Band Triceps Pushdown',
+          'Resistance Band Overhead Triceps Extension',
+          'Resistance Band Kickbacks',
+          'Resistance Band Skull Crushers',
+          'Resistance Band Cross-Body Triceps Extension',
+          'Suspension Trainer Triceps Extension / TRX Triceps Extension',
+          'Suspension Trainer Triceps Press',
+          'Kettlebell Overhead Triceps Extension',
+          'Kettlebell Skull Crushers',
+          'Kettlebell Triceps Kickbacks',
+          'Plate Overhead Triceps Extension',
+          'Plate Triceps Press',
+          'Battle Rope Triceps Extension'
+        ]
+      },
+      'Core / Abs': {
+        'Upper Abs & Crunches': [
+          'Crunches / Abdominal Crunches',
+          'Weighted Crunches / Dumbbell Crunches',
+          'Cable Crunches / Kneeling Cable Crunches',
+          'Standing Cable Crunches',
+          'Reverse Crunches',
+          'Decline Crunches',
+          'Decline Weighted Crunches',
+          'Incline Crunches',
+          'Stability Ball Crunches / Swiss Ball Crunches',
+          'Machine Crunches / Abdominal Crunch Machine',
+          'Plate-Loaded Ab Crunch',
+          'Smith Machine Crunches',
+          'Resistance Band Crunches',
+          'Cross-Body Crunches',
+          'Bicycle Crunches / Bicycle Kicks',
+          'Double Crunches',
+          'Butterfly Crunches',
+          'Frog Crunches',
+          'Toe-Touch Crunches',
+          'Reach-Up Crunches',
+          'Long-Arm Crunches',
+          'Heel-Touch Crunches',
+          'Pulse Crunches',
+          'Oblique Crunches'
+        ],
+        'Lower Abs & Leg Raises': [
+          'Lying Leg Raises / Supine Leg Raises',
+          'Straight Leg Raises',
+          'Bent-Knee Leg Raises',
+          'Reverse Leg Raises',
+          'Hanging Leg Raises',
+          'Hanging Straight Leg Raises',
+          'Hanging Knee Raises',
+          'Hanging Bent-Knee Raises',
+          "Captain's Chair Leg Raises / Vertical Knee Raises",
+          "Captain's Chair Knee Raises",
+          'Parallel Bar Leg Raises',
+          'Parallel Bar Knee Raises',
+          'Dip Station Leg Raises',
+          'Bench Leg Raises',
+          'Decline Bench Leg Raises',
+          'Incline Bench Leg Raises',
+          'Weighted Leg Raises',
+          'Dumbbell Leg Raises',
+          'Ankle-Weighted Leg Raises',
+          'Cable Leg Raises',
+          'Seated Leg Raises',
+          'Seated Knee Raises',
+          'L-Sit Leg Raises',
+          'Flutter Kicks',
+          'Scissor Kicks',
+          'Alternating Leg Raises',
+          'Reverse Scissor Kicks',
+          'Dragon Flag / Dragonfly',
+          'Garhammer Raises',
+          'Windshield Wipers / Hanging Windshield Wipers',
+          'Hanging Oblique Knee Raises',
+          'Hanging Twisting Leg Raises'
+        ],
+        'Planks & Stability': [
+          'Forearm Plank / Low Plank',
+          'High Plank / Straight-Arm Plank',
+          'Weighted Plank',
+          'RKC Plank / Hardstyle Plank',
+          'Long-Lever Plank',
+          'Extended Plank',
+          'Side Plank / Lateral Plank',
+          'Weighted Side Plank',
+          'Side Plank Hip Dips',
+          'Side Plank Reach-Through',
+          'Copenhagen Plank',
+          'Reverse Plank',
+          'Plank Shoulder Taps',
+          'Plank Up-Downs / Elbow-to-Hand Plank',
+          'Plank Knee-to-Elbow',
+          'Plank Knee Drives',
+          'Plank Leg Raises',
+          'Plank Hip Rotations',
+          'Plank Jacks',
+          'Plank Walkouts',
+          'Body Saw Plank',
+          'Stability Ball Plank',
+          'TRX Plank',
+          'BOSU Ball Plank',
+          'Single-Arm Plank',
+          'Single-Leg Plank',
+          'Star Side Plank',
+          'Side Plank Leg Raises',
+          'Stir-the-Pot Plank'
+        ],
+        'Obliques & Rotation': [
+          'Russian Twists',
+          'Weighted Russian Twists',
+          'Dumbbell Russian Twists',
+          'Medicine Ball Russian Twists',
+          'Cable Russian Twists',
+          'Standing Cable Woodchoppers / Cable Wood Chops',
+          'High-to-Low Cable Woodchoppers',
+          'Low-to-High Cable Woodchoppers',
+          'Standing Oblique Cable Crunches',
+          'Kneeling Oblique Cable Crunches',
+          'Dumbbell Side Bends / Side Bends',
+          'Cable Side Bends',
+          'Barbell Side Bends',
+          'Kettlebell Side Bends',
+          'Seated Oblique Twists',
+          'Seated Torso Twists',
+          'Machine Torso Rotations / Rotary Torso Machine',
+          'Cable Torso Rotations',
+          'Landmine Rotations / Landmine Twists',
+          'Landmine 180s',
+          'Oblique V-Ups / Side V-Ups',
+          'Side Jackknives',
+          'Medicine Ball Rotational Throws',
+          'Medicine Ball Side Slams'
+        ],
+        'Cable, Machines & Equipment': [
+          'Cable Pallof Press',
+          'Standing Pallof Press',
+          'Half-Kneeling Pallof Press',
+          'Tall-Kneeling Pallof Press',
+          'Pallof Press Holds',
+          'Cable Dead Bugs',
+          'Cable Anti-Rotation Walkouts',
+          'Ab Coaster / Abdominal Coaster',
+          'Ab Glider Machine',
+          'Ab Wheel Rollouts / Ab Roller Rollouts',
+          'Standing Ab Wheel Rollouts',
+          'Kneeling Ab Wheel Rollouts',
+          'Wide-Grip Ab Wheel Rollouts',
+          'Single-Arm Ab Wheel Rollouts',
+          'Ab Wheel Knee Tucks',
+          'Ab Wheel Pike',
+          'Side-to-Side Ab Wheel Rollouts',
+          'Stability Ball Jackknife',
+          'Stability Ball Pass / V-Pass',
+          'TRX Atomic Push-Ups',
+          'TRX Pendulum Swings',
+          'Medicine Ball Slams',
+          'Overhead Medicine Ball Slams',
+          'Rotational Medicine Ball Slams',
+          'Standard Sit-Ups / Full Sit-Ups',
+          'Decline Sit-Ups',
+          'V-Ups / V-Sit-Ups',
+          'Hollow Body Hold',
+          'Hollow Body Rocks',
+          'Candlestick Raises',
+          'L-Sit Hold',
+          'Hanging L-Sit',
+          'Toes-to-Bar',
+          'Knees-to-Elbows',
+          'Dead Bug',
+          'Bird Dog',
+          'Bear Hold',
+          'Suitcase Carry',
+          'GHD Sit-Ups',
+          'Kettlebell Windmill',
+          'Kettlebell Figure 8'
+        ]
+      },
+      'Cardio': {
+        'Treadmill': [
+          'Treadmill Walking',
+          'Incline Treadmill Walking',
+          'Treadmill Brisk Walking',
+          'Treadmill Jogging',
+          'Treadmill Running',
+          'Incline Treadmill Running',
+          'Treadmill Sprinting',
+          'Treadmill Interval Training',
+          'Treadmill HIIT',
+          'Treadmill Hill Climb',
+          'Treadmill Power Walking',
+          'Backward Treadmill Walking',
+          'Treadmill Side Shuffling',
+          'Treadmill Endurance Walking'
+        ],
+        'Stationary Bike / Cycling': [
+          'Stationary Cycling / Indoor Cycling',
+          'Upright Bike Cycling',
+          'Recumbent Bike Cycling',
+          'Spin Bike Cycling / Spinning',
+          'Air Bike Cycling / Assault Bike',
+          'Stationary Bike Sprint',
+          'Stationary Bike HIIT',
+          'Stationary Bike Interval Training',
+          'Stationary Bike Endurance Ride',
+          'Standing Stationary Cycling',
+          'Seated Stationary Cycling',
+          'Indoor Cycling Climb',
+          'Indoor Cycling Sprint',
+          'Reverse Pedaling / Backward Cycling'
+        ],
+        'Elliptical & Stair Climber': [
+          'Elliptical Training / Cross Trainer',
+          'Forward Elliptical',
+          'Reverse Elliptical / Backward Elliptical',
+          'Incline Elliptical',
+          'Elliptical Sprint',
+          'Elliptical HIIT',
+          'Elliptical Interval Training',
+          'Elliptical Endurance Training',
+          'Stair Climber / StairMaster',
+          'Stair Stepper',
+          'StepMill',
+          'Staircase Climbing',
+          'Stair Climbing Intervals',
+          'Stair Climbing HIIT',
+          'Stair Climbing Endurance',
+          'Double-Step Stair Climbing',
+          'Sideways Stair Climbing'
+        ],
+        'Rowing, SkiErg & Other Machines': [
+          'Rowing Machine / Indoor Rowing',
+          'Rowing Sprint',
+          'Rowing HIIT',
+          'Rowing Interval Training',
+          'Rowing Endurance Training',
+          'Distance Rowing',
+          'Power Rowing',
+          'Steady-State Rowing',
+          'Ski Erg Training / SkiErg',
+          'Ski Erg Double Pole',
+          'Ski Erg Alternating Arms',
+          'Ski Erg Sprint',
+          'Ski Erg HIIT',
+          'VersaClimber Training / Vertical Climber',
+          'Arc Trainer Cardio',
+          'Jacobs Ladder / Ladder Climber',
+          'Upper Body Ergometer / Arm Bike',
+          'Air Runner Training / Curved Treadmill Running',
+          'Manual Treadmill Running'
+        ],
+        'Jump Rope & Bodyweight Cardio': [
+          'Jump Rope / Skipping',
+          'Single Unders',
+          'Double Unders',
+          'Triple Unders',
+          'Alternate Foot Jump Rope',
+          'Boxer Skip / Boxer Step',
+          'High-Knee Jump Rope',
+          'Criss-Cross Jump Rope',
+          'Speed Skipping',
+          'Jumping Jacks / Star Jumps',
+          'High Knees / Running in Place',
+          'Butt Kicks / Heel Kicks',
+          'Mountain Climbers',
+          'Burpees',
+          'Half Burpees',
+          'Squat Jumps',
+          'Tuck Jumps',
+          'Broad Jumps',
+          'Skater Jumps / Speed Skaters',
+          'Lateral Hops',
+          'Plank Jacks',
+          'Seal Jacks',
+          'Frog Jumps',
+          'Bear Crawls',
+          'Crab Walks',
+          'Duck Walks',
+          'Inchworm Walkouts',
+          'Lateral Shuffle / Side Shuffle',
+          'Carioca Drill / Grapevine Drill',
+          'Jumping Lunges / Split Squat Jumps'
+        ],
+        'Boxing, Functional & Aerobics': [
+          'Shadow Boxing',
+          'Boxing Footwork Drills',
+          'Boxing Combination Drills',
+          'Heavy Bag Boxing',
+          'Punching Bag Training',
+          'Speed Bag Training',
+          'Double-End Bag Training',
+          'Boxing HIIT',
+          'Kickboxing',
+          'Cardio Kickboxing',
+          'Battle Ropes / Battling Ropes',
+          'Alternating Battle Rope Waves',
+          'Double Battle Rope Waves',
+          'Battle Rope Slams',
+          'Sled Push / Weighted Sled Push',
+          'Sled Pull / Weighted Sled Drag',
+          'Shuttle Runs',
+          'Sprint Intervals',
+          'Step Aerobics',
+          'Zumba',
+          'Tabata Training',
+          'HIIT / High-Intensity Interval Training',
+          'LISS / Low-Intensity Steady-State Cardio',
+          'MISS / Moderate-Intensity Steady-State Cardio',
+          'EMOM Cardio',
+          'AMRAP Cardio',
+          'Metabolic Conditioning / MetCon'
+        ]
+      },
+      'Athletic Fitness & Performance': {
+        'Agility & Speed': [
+          'Agility Ladder Drills',
+          'In-and-Out Ladder Drill',
+          'Ickey Shuffle',
+          'Lateral Ladder Shuffle',
+          'Lateral Cone Shuffle',
+          'Cone Weaving Drill',
+          'Zigzag Cone Runs',
+          'T-Drill Agility Test',
+          '5-10-5 Shuttle Run / Pro Agility Shuttle',
+          'Illinois Agility Test',
+          'Box Drill',
+          'Four-Cone Drill',
+          'Figure-8 Running',
+          'Reactive Agility Drill',
+          '10-Meter Sprint',
+          '20-Meter Sprint',
+          '30-Meter Sprint',
+          '40-Meter Sprint',
+          '50-Meter Sprint',
+          '100-Meter Sprint',
+          'Hill Sprints',
+          'Resisted Sprints',
+          'Sled Sprints',
+          'Flying Sprints',
+          'A-Skip',
+          'B-Skip',
+          'Power Skips',
+          'Backward Sprinting'
+        ],
+        'Endurance & Stamina': [
+          'Long-Distance Running',
+          'Continuous Jogging',
+          'Rucking / Weighted Walking',
+          'Tempo Running',
+          'Fartlek Training',
+          'Long Slow Distance Running',
+          'Swimming Endurance',
+          'Cross-Country Running',
+          'Assault Bike Intervals',
+          'Sandbag Carries',
+          'Sandbag Shouldering',
+          'Kettlebell Complexes',
+          'Functional Fitness Circuits',
+          'CrossFit-Style Conditioning',
+          'Tire Flips',
+          'Rope Climbing'
+        ],
+        'Reaction, Coordination & Balance': [
+          'Reaction Ball Training',
+          'Tennis Ball Catch Drills',
+          'Partner Reaction Catch',
+          'BlazePod Reaction Drills',
+          'Mirror Movement Drill',
+          'Ball Drop Reaction Test',
+          'Cross-Crawl Exercise',
+          'Single-Leg Balance with Ball Toss',
+          'Bosu Ball Balance',
+          'Bosu Ball Squats',
+          'Tandem Walking / Heel-to-Toe Walking',
+          'Lateral Step-Down',
+          'Power Cleans',
+          'Hang Cleans',
+          'Trap Bar Jumps'
+        ],
+        'Mobility, Flexibility & Sport-Specific': [
+          "World's Greatest Stretch",
+          'Cat-Cow Stretch',
+          'Downward Dog',
+          'Upward Dog',
+          'Deep Squat Hold',
+          'Hip Flexor Stretch',
+          '90/90 Hip Mobility',
+          'Hip CARs',
+          'Shoulder CARs',
+          'Thoracic Spine Rotations',
+          'Thoracic Bridges',
+          'Ankle Mobility Rocks',
+          'Jefferson Curl',
+          'Standing Forward Fold',
+          'Dynamic Leg Swings',
+          'Arm Circles',
+          'Hindu Squats',
+          'Standing Hamstring Stretch',
+          'Seated Hamstring Stretch',
+          'Butterfly Stretch',
+          'Pigeon Pose',
+          'Cobra Stretch',
+          "Child's Pose",
+          'Pancake Stretch',
+          'Front Split Progression',
+          'Middle Split Progression',
+          'Wall Shoulder Stretch',
+          'Overhead Triceps Stretch',
+          'Standing Quad Stretch',
+          'Calf Stretch',
+          'Yoga Flow',
+          'Basketball Defensive Slides',
+          'Football/Soccer Dribbling Drills',
+          'Tennis Footwork',
+          'Badminton Footwork',
+          'Volleyball Lateral Movement',
+          'Cricket Agility Drills',
+          'Cricket Sprinting Between Wickets',
+          'Wrestling Sprawls',
+          'MMA Movement Drills',
+          'Sprint Hurdle Drills'
+        ]
+      }
+    };
+
+    function inferExerciseAnim(category, name) {
+      const n = name.toLowerCase();
+      if (category === 'Cardio' || category === 'Athletic Fitness & Performance') {
+        if (n.includes('bike') || n.includes('cycling') || n.includes('spin')) return 'spin';
+        if (n.includes('row') || n.includes('ski')) return 'row';
+        if (n.includes('box') || n.includes('punch') || n.includes('bag') || n.includes('mma')) return 'punch';
+        if (n.includes('stretch') || n.includes('mobility') || n.includes('yoga') || n.includes('pose') || n.includes('hold')) return 'pulse';
+        return 'stride';
+      }
+      if (category === 'Chest') return (n.includes('fly') || n.includes('crossover') || n.includes('pec deck') || n.includes('around')) ? 'fly' : 'press';
+      if (category === 'Back') {
+        if (n.includes('pulldown') || n.includes('pull-up') || n.includes('chin-up') || n.includes('hang')) return 'pulldown';
+        if (n.includes('deadlift') || n.includes('rack pull')) return 'squat';
+        if (n.includes('extension') || n.includes('good morning') || n.includes('superman')) return 'crunch';
+        if (n.includes('fly') || n.includes('raise')) return 'fly';
+        return 'row';
+      }
+      if (category === 'Legs') {
+        if (n.includes('curl')) return 'curl';
+        if (n.includes('extension')) return 'extend';
+        if (n.includes('thrust') || n.includes('bridge') || n.includes('kickback')) return 'leglift';
+        if (n.includes('calf') || n.includes('tibialis') || n.includes('press')) return 'press';
+        if (n.includes('deadlift') || n.includes('rdl') || n.includes('good morning')) return 'crunch';
+        return 'squat';
+      }
+      if (category === 'Shoulders') {
+        if (n.includes('raise') || n.includes('fly') || n.includes('pec deck') || n.includes('pull-apart')) return 'fly';
+        if (n.includes('upright') || n.includes('face pull')) return 'row';
+        return 'press';
+      }
+      if (category === 'Biceps') return 'curl';
+      if (category === 'Triceps') return (n.includes('dip') || n.includes('push-up') || n.includes('bench') || n.includes('press')) ? 'press' : 'extend';
+      if (category === 'Core / Abs') {
+        if (n.includes('plank') || n.includes('hold') || n.includes('dead bug') || n.includes('bird dog')) return 'pulse';
+        if (n.includes('leg raise') || n.includes('knee raise') || n.includes('flutter') || n.includes('scissor') || n.includes('l-sit')) return 'leglift';
+        if (n.includes('twist') || n.includes('chop') || n.includes('rotation') || n.includes('pallof')) return 'row';
+        return 'crunch';
+      }
+      return 'press';
+    }
+
+    function slugify(str) {
+      return str.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    }
+
+    const DEFAULT_EXERCISES = [];
+    Object.entries(MASTER_EXERCISE_TREE).forEach(([category, subcats]) => {
+      Object.entries(subcats).forEach(([subcategory, names]) => {
+        names.forEach(name => {
+          const isCardio = category === 'Cardio';
+          DEFAULT_EXERCISES.push({
+            id: slugify(category + '_' + name),
+            name,
+            category,
+            subcategory,
+            anim: inferExerciseAnim(category, name),
+            type: subcategory,
+            muscle: `${category} · ${subcategory}`,
+            cue1: isCardio ? 'Maintain steady breathing and rhythmic cadence.' : 'Brace your core and control the lowering (eccentric) phase.',
+            cue2: isCardio ? 'Track duration, distance, or intensity consistently.' : 'Use a full, pain-free range of motion without excessive momentum.'
+          });
+        });
+      });
+    });
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'fuel_and_iron_v1';
+    const HISTORY_RETENTION_DAYS = 90; // Keep at least 3 months of food, water & workout history
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function pruneOldHistory(s) {
+      const cutoff = shiftDateStr(getTodayStr(), -HISTORY_RETENTION_DAYS);
+      s.nutritionLogs = (s.nutritionLogs || []).filter(l => !l.date || l.date >= cutoff);
+      s.workoutLogs = (s.workoutLogs || []).filter(w => !w.date || w.date >= cutoff);
+      s.waterLogs = (s.waterLogs || []).filter(w => !w.date || w.date >= cutoff);
+      s.dailyProfiles = s.dailyProfiles || {};
+      Object.keys(s.dailyProfiles).forEach(d => {
+        if (d < cutoff) delete s.dailyProfiles[d];
+      });
+      return s;
+    }
+
+    function shiftDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + deltaDays);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    }
+
+    function formatDateLabel(dateStr) {
+      const today = getTodayStr();
+      if (dateStr === today) return 'Today';
+      if (dateStr === shiftDateStr(today, -1)) return 'Yesterday';
+      if (dateStr === shiftDateStr(today, 1)) return 'Tomorrow';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const existingEx = parsed.exercises && parsed.exercises.length ? parsed.exercises : [];
+          const existingIds = new Set(existingEx.map(e => e.id));
+          const mergedExercises = [...DEFAULT_EXERCISES];
+          existingEx.forEach(e => {
+            if (!existingIds.has(e.id)) return;
+            if (!DEFAULT_EXERCISES.some(d => d.id === e.id)) mergedExercises.unshift(e);
+          });
+          return {
+            targets: { ...DEFAULT_TARGETS, ...(parsed.targets || {}) },
+            profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
+            dailyProfiles: parsed.dailyProfiles || {},
+            bowlPresets: {
+              small: Number(parsed.bowlPresets?.small) || DEFAULT_BOWL_PRESETS.small,
+              medium: Number(parsed.bowlPresets?.medium) || DEFAULT_BOWL_PRESETS.medium,
+              large: Number(parsed.bowlPresets?.large) || DEFAULT_BOWL_PRESETS.large
+            },
+            foods: parsed.foods && parsed.foods.length ? parsed.foods : DEFAULT_FOODS,
+            exercises: mergedExercises,
+            nutritionLogs: parsed.nutritionLogs || [],
+            workoutLogs: parsed.workoutLogs || [],
+            waterLogs: parsed.waterLogs || []
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+      return {
+        targets: { ...DEFAULT_TARGETS },
+        profile: { ...DEFAULT_PROFILE },
+        dailyProfiles: {},
+        bowlPresets: { ...DEFAULT_BOWL_PRESETS },
+        foods: DEFAULT_FOODS,
+        exercises: DEFAULT_EXERCISES,
+        nutritionLogs: [],
+        workoutLogs: [],
+        waterLogs: []
+      };
+    }
+
+    let syncTimer = null;
+    function pushStateToServer() {
+      if (window.location.protocol === 'file:') return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        fetch('/api/data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        }).catch(() => {});
+      }, 250);
+    }
+
+    async function pullStateFromServer() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch('/api/data', { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && (remote.nutritionLogs || remote.workoutLogs || remote.waterLogs || remote.dailyProfiles)) {
+          state = pruneOldHistory({ ...state, ...remote });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          populateExerciseDropdown();
+          updateDateUI();
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        pruneOldHistory(state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        pushStateToServer();
+      } catch (e) {
+        showToast('Storage error: could not save data', 'error');
+      }
+    }
+
+    let state = pruneOldHistory(loadState());
+    let currentDate = getTodayStr();
+    let currentTab = 'fuel';
+    let selectedFood = null;
+
+    // Chart instances
+    let caloriesChartInstance = null;
+    let proteinChartInstance = null;
+    let waterChartInstance = null;
+    let progressionChartInstance = null;
+
+    // =========================================================================
+    // UI HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-4 right-4 z-50 max-w-xs rounded-xl border px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur transition-all duration-200 ' +
+        (type === 'error' ? 'border-rose-500/60 bg-rose-950/95 text-rose-100' : 'border-emerald-500/60 bg-zinc-900/95 text-emerald-300');
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function askConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      openModal('confirmModal');
+      const okBtn = document.getElementById('confirmOkBtn');
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      const cleanup = () => {
+        closeModal('confirmModal');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+      okBtn.onclick = () => { cleanup(); onConfirm(); };
+      cancelBtn.onclick = cleanup;
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    // =========================================================================
+    // NAVIGATION & DATE SWITCHER
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = 'nav-btn-desktop flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition ' +
+          (active ? 'bg-zinc-800 text-white shadow' : 'text-zinc-400 hover:text-zinc-200');
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = 'nav-btn-mobile flex flex-col items-center gap-1 py-3 text-xs font-semibold transition ' +
+          (active ? (tab === 'fuel' ? 'text-emerald-400' : tab === 'gym' ? 'text-indigo-400' : 'text-white') : 'text-zinc-500');
+      });
+
+      if (tab === 'reports') renderReports();
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function updateDateUI() {
+      document.getElementById('todayBtn').textContent = formatDateLabel(currentDate);
+      const picker = document.getElementById('datePickerInput');
+      if (picker) {
+        picker.value = currentDate;
+        picker.min = shiftDateStr(getTodayStr(), -HISTORY_RETENTION_DAYS);
+        picker.max = shiftDateStr(getTodayStr(), 30);
+      }
+      renderFuelTab();
+      renderGymTab();
+      if (currentTab === 'reports') renderReports();
+    }
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      currentDate = shiftDateStr(currentDate, -1);
+      updateDateUI();
+    });
+    document.getElementById('nextDayBtn').addEventListener('click', () => {
+      currentDate = shiftDateStr(currentDate, 1);
+      updateDateUI();
+    });
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentDate = getTodayStr();
+      updateDateUI();
+    });
+    document.getElementById('datePickerInput').addEventListener('click', (e) => {
+      if (typeof e.target.showPicker === 'function') {
+        try { e.target.showPicker(); } catch (_) {}
+      }
+    });
+    document.getElementById('datePickerInput').addEventListener('change', (e) => {
+      if (e.target.value) {
+        currentDate = e.target.value;
+        updateDateUI();
+      }
+    });
+
+    // =========================================================================
+    // TAB 1: FOOD (INDIAN NUTRITION & MACRO LOGGER)
+    // =========================================================================
+    const foodSearchInput = document.getElementById('foodSearchInput');
+    const foodSuggestions = document.getElementById('foodSuggestions');
+    const foodQtyInput = document.getElementById('foodQtyInput');
+    const foodQtyLabel = document.getElementById('foodQtyLabel');
+    const foodUnitSelect = document.getElementById('foodUnitSelect');
+    const bowlPresetsPanel = document.getElementById('bowlPresetsPanel');
+    const bowlSizeSelect = document.getElementById('bowlSizeSelect');
+    const bowlPresetGramsInput = document.getElementById('bowlPresetGramsInput');
+    const bowlTotalGramsHint = document.getElementById('bowlTotalGramsHint');
+    const oilBufferToggle = document.getElementById('oilBufferToggle');
+    const oilBufferAmount = document.getElementById('oilBufferAmount');
+    const foodLivePreview = document.getElementById('foodLivePreview');
+
+    // Daily Calorie Calculator (Mifflin-St Jeor + Workout Day Multiplier)
+    const profHeightInput = document.getElementById('profHeightInput');
+    const profWeightInput = document.getElementById('profWeightInput');
+    const profAgeInput = document.getElementById('profAgeInput');
+    const profGenderSelect = document.getElementById('profGenderSelect');
+    const profGoalSelect = document.getElementById('profGoalSelect');
+    const profWorkoutSelect = document.getElementById('profWorkoutSelect');
+    const calcSummaryText = document.getElementById('calcSummaryText');
+
+    const WORKOUT_MULTIPLIERS = {
+      rest: 1.2,
+      light: 1.375,
+      moderate: 1.55,
+      intense: 1.725
+    };
+    const GOAL_OFFSETS = {
+      lose: -400,
+      maintain: 0,
+      gain: 300
+    };
+
+    function getActiveProfile(dateStr) {
+      const saved = (state.dailyProfiles || {})[dateStr];
+      return { ...DEFAULT_PROFILE, ...(state.profile || {}), ...(saved || {}) };
+    }
+
+    function calculateDailyNeeds(prof) {
+      const h = parseFloat(prof.heightCm) || 175;
+      const w = parseFloat(prof.weightKg) || 72;
+      const a = parseFloat(prof.age) || 28;
+      const bmr = prof.gender === 'female'
+        ? (10 * w) + (6.25 * h) - (5 * a) - 161
+        : (10 * w) + (6.25 * h) - (5 * a) + 5;
+      const mult = WORKOUT_MULTIPLIERS[prof.workoutLevel] || 1.55;
+      const tdee = bmr * mult;
+      const offset = GOAL_OFFSETS[prof.goal] || 0;
+      const calories = Math.max(1200, Math.round(tdee + offset));
+      const protein = Math.round(w * 1.8);
+      const fat = Math.round((calories * 0.25) / 9);
+      const carbs = Math.max(50, Math.round((calories - (protein * 4) - (fat * 9)) / 4));
+      // Evidence-based micronutrient & secondary targets scaled to recommended calories
+      const fiber = Math.max(20, Math.round((calories / 1000) * 14)); // ~14g per 1000 kcal
+      const sugar = Math.round((calories * 0.10) / 4);                // max ~10% of kcal
+      const satFat = Math.round((calories * 0.10) / 9);               // max ~10% of kcal
+      const cholesterol = 300;                                        // standard daily limit (mg)
+      const sodium = 2300;                                            // standard daily limit (mg)
+      return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories, protein, carbs, fat, fiber, sugar, satFat, cholesterol, sodium };
+    }
+
+    function syncProfileInputsFromState() {
+      const p = getActiveProfile(currentDate);
+      if (document.activeElement !== profHeightInput) profHeightInput.value = p.heightCm;
+      if (document.activeElement !== profWeightInput) profWeightInput.value = p.weightKg;
+      if (document.activeElement !== profAgeInput) profAgeInput.value = p.age;
+      profGenderSelect.value = p.gender;
+      profGoalSelect.value = p.goal;
+      profWorkoutSelect.value = p.workoutLevel;
+      const calc = calculateDailyNeeds(p);
+      calcSummaryText.innerHTML = `BMR <span class="text-zinc-200 font-semibold">${calc.bmr}</span> · TDEE <span class="text-zinc-200 font-semibold">${calc.tdee}</span> → Recommended: <span class="text-emerald-400 font-bold">${calc.calories} kcal</span> (P ${calc.protein}g · C ${calc.carbs}g · F ${calc.fat}g · Fib ${calc.fiber}g · Sug ${calc.sugar}g · Sat ${calc.satFat}g)`;
+    }
+
+    function saveAndApplyProfile(showMsg = false) {
+      const p = {
+        heightCm: parseFloat(profHeightInput.value) || 175,
+        weightKg: parseFloat(profWeightInput.value) || 72,
+        age: parseInt(profAgeInput.value, 10) || 28,
+        gender: profGenderSelect.value || 'male',
+        goal: profGoalSelect.value || 'maintain',
+        workoutLevel: profWorkoutSelect.value || 'moderate'
+      };
+      state.profile = { ...p };
+      state.dailyProfiles = state.dailyProfiles || {};
+      state.dailyProfiles[currentDate] = { ...p };
+
+      const calc = calculateDailyNeeds(p);
+      state.targets.calories = calc.calories;
+      state.targets.protein = calc.protein;
+      state.targets.carbs = calc.carbs;
+      state.targets.fat = calc.fat;
+      state.targets.fiber = calc.fiber;
+      state.targets.sugar = calc.sugar;
+      state.targets.satFat = calc.satFat;
+      state.targets.cholesterol = calc.cholesterol;
+      state.targets.sodium = calc.sodium;
+      saveState();
+      renderFuelTab();
+      if (currentTab === 'reports') renderReports();
+      if (showMsg) showToast(`All daily targets synced to ${calc.calories} kcal`);
+    }
+
+    [profHeightInput, profWeightInput, profAgeInput, profGenderSelect, profGoalSelect, profWorkoutSelect].forEach(el => {
+      el.addEventListener('change', () => saveAndApplyProfile(false));
+      if (el.tagName === 'INPUT') el.addEventListener('input', () => saveAndApplyProfile(false));
+    });
+    document.getElementById('applyCalcTargetsBtn').addEventListener('click', () => saveAndApplyProfile(true));
+
+    function getBowlGrams() {
+      const size = bowlSizeSelect.value || 'medium';
+      const presets = state.bowlPresets || DEFAULT_BOWL_PRESETS;
+      return Number(presets[size]) || DEFAULT_BOWL_PRESETS[size] || 250;
+    }
+
+    function calcMacros(food, qty, unit, oilBuffer = 0) {
+      let grams = qty;
+      if (unit === 'piece') {
+        grams = qty * (food.pieceGrams || 100);
+      } else if (unit === 'bowl') {
+        grams = qty * getBowlGrams();
+      }
+      const mult = grams / 100;
+      const oilFat = oilBuffer > 0 ? +(oilBuffer / 9).toFixed(1) : 0;
+      return {
+        grams: Math.round(grams),
+        cal: Math.round((food.cal || 0) * mult + oilBuffer),
+        pro: +((food.pro || 0) * mult).toFixed(1),
+        carb: +((food.carb || 0) * mult).toFixed(1),
+        fat: +(((food.fat || 0) * mult) + oilFat).toFixed(1),
+        fiber: +((food.fiber || 0) * mult).toFixed(1),
+        sugar: +((food.sugar || 0) * mult).toFixed(1),
+        satFat: +((food.satFat || 0) * mult).toFixed(1),
+        chol: Math.round((food.chol || 0) * mult),
+        sodium: Math.round((food.sodium || 0) * mult)
+      };
+    }
+
+    function updateFoodPreview() {
+      const unit = foodUnitSelect.value;
+      const qty = parseFloat(foodQtyInput.value) || 0;
+
+      if (unit === 'bowl') {
+        foodQtyLabel.textContent = 'Qty (bowls)';
+        bowlPresetsPanel.classList.remove('hidden');
+        bowlPresetsPanel.classList.add('flex');
+        const bowlG = getBowlGrams();
+        if (document.activeElement !== bowlPresetGramsInput) {
+          bowlPresetGramsInput.value = bowlG;
+        }
+        const sizeLabel = bowlSizeSelect.value.charAt(0).toUpperCase() + bowlSizeSelect.value.slice(1);
+        bowlTotalGramsHint.textContent = `${qty || 0} ${sizeLabel} Bowl${qty === 1 ? '' : 's'} = ${Math.round((qty || 0) * bowlG)}g`;
+      } else {
+        bowlPresetsPanel.classList.add('hidden');
+        bowlPresetsPanel.classList.remove('flex');
+        foodQtyLabel.textContent = unit === 'piece' ? 'Qty (pcs)' : 'Qty (g)';
+      }
+
+      if (!selectedFood || qty <= 0) {
+        foodLivePreview.textContent = 'Select a food to preview macros';
+        return;
+      }
+
+      const oilBuffer = oilBufferToggle.checked ? parseInt(oilBufferAmount.value, 10) : 0;
+      const m = calcMacros(selectedFood, qty, unit, oilBuffer);
+      foodLivePreview.innerHTML = `<span class="text-white font-bold">${m.cal} kcal</span> · <span class="text-emerald-400">P ${m.pro}g</span> · <span class="text-amber-400">C ${m.carb}g</span> · <span class="text-rose-400">F ${m.fat}g</span> <span class="text-zinc-500">(${m.grams}g)</span>`;
+    }
+
+    function renderFoodSuggestions(query) {
+      const q = query.trim().toLowerCase();
+      const matches = q
+        ? state.foods.filter(f => f.name.toLowerCase().includes(q)).slice(0, 15)
+        : state.foods.slice(0, 10);
+
+      if (!matches.length) {
+        foodSuggestions.innerHTML = `<div class="px-3 py-2.5 text-xs text-zinc-400">No foods found for "${query}"</div>`;
+      } else {
+        foodSuggestions.innerHTML = matches.map(f => `
+          <button type="button" data-food-id="${f.id}" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-left hover:bg-zinc-800 border-b border-zinc-800/60 last:border-0 transition">
+            <span class="text-sm font-medium text-white truncate">${f.name}</span>
+            <span class="shrink-0 text-[11px] font-semibold text-zinc-400">${f.cal} kcal / 100g</span>
+          </button>
+        `).join('');
+        foodSuggestions.querySelectorAll('button[data-food-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const picked = state.foods.find(x => x.id === btn.dataset.foodId);
+            if (!picked) return;
+            selectedFood = picked;
+            foodSearchInput.value = picked.name;
+            foodSuggestions.classList.add('hidden');
+            updateFoodPreview();
+          });
+        });
+      }
+      foodSuggestions.classList.remove('hidden');
+    }
+
+    foodSearchInput.addEventListener('input', () => {
+      selectedFood = state.foods.find(f => f.name.toLowerCase() === foodSearchInput.value.trim().toLowerCase()) || null;
+      renderFoodSuggestions(foodSearchInput.value);
+      updateFoodPreview();
+    });
+    foodSearchInput.addEventListener('focus', () => renderFoodSuggestions(foodSearchInput.value));
+    document.addEventListener('click', (e) => {
+      if (!foodSearchInput.contains(e.target) && !foodSuggestions.contains(e.target)) {
+        foodSuggestions.classList.add('hidden');
+      }
+    });
+
+    foodQtyInput.addEventListener('input', updateFoodPreview);
+    foodUnitSelect.addEventListener('change', () => {
+      if (foodUnitSelect.value === 'piece' || foodUnitSelect.value === 'bowl') foodQtyInput.value = '1';
+      else foodQtyInput.value = '100';
+      updateFoodPreview();
+    });
+    bowlSizeSelect.addEventListener('change', updateFoodPreview);
+    bowlPresetGramsInput.addEventListener('input', () => {
+      const val = parseFloat(bowlPresetGramsInput.value);
+      if (!val || val <= 0) return;
+      state.bowlPresets = state.bowlPresets || { ...DEFAULT_BOWL_PRESETS };
+      state.bowlPresets[bowlSizeSelect.value] = Math.round(val);
+      saveState();
+      updateFoodPreview();
+    });
+    oilBufferToggle.addEventListener('change', () => {
+      oilBufferAmount.classList.toggle('hidden', !oilBufferToggle.checked);
+      updateFoodPreview();
+    });
+    oilBufferAmount.addEventListener('change', updateFoodPreview);
+
+    document.getElementById('addFoodLogBtn').addEventListener('click', () => {
+      if (!selectedFood) {
+        const fallback = state.foods.find(f => f.name.toLowerCase() === foodSearchInput.value.trim().toLowerCase());
+        if (fallback) selectedFood = fallback;
+        else return showToast('Please select a food from the list', 'error');
+      }
+      const qty = parseFloat(foodQtyInput.value);
+      if (!qty || qty <= 0) return showToast('Enter a valid quantity', 'error');
+      const unit = foodUnitSelect.value;
+      const mealType = document.getElementById('mealTypeSelect').value;
+      const oilBuffer = oilBufferToggle.checked ? parseInt(oilBufferAmount.value, 10) : 0;
+      const m = calcMacros(selectedFood, qty, unit, oilBuffer);
+
+      state.nutritionLogs.push({
+        id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: currentDate,
+        mealType,
+        foodId: selectedFood.id,
+        foodName: selectedFood.name,
+        qty,
+        unit,
+        bowlSize: unit === 'bowl' ? bowlSizeSelect.value : undefined,
+        bowlGrams: unit === 'bowl' ? getBowlGrams() : undefined,
+        grams: m.grams,
+        oilBuffer,
+        cal: m.cal,
+        pro: m.pro,
+        carb: m.carb,
+        fat: m.fat,
+        fiber: m.fiber,
+        sugar: m.sugar,
+        satFat: m.satFat,
+        chol: m.chol,
+        sodium: m.sodium
+      });
+      saveState();
+      foodSearchInput.value = '';
+      selectedFood = null;
+      oilBufferToggle.checked = false;
+      oilBufferAmount.classList.add('hidden');
+      updateFoodPreview();
+      renderFuelTab();
+      showToast(`Logged ${mealType} item (${m.cal} kcal)`);
+    });
+
+    function renderFuelTab() {
+      syncProfileInputsFromState();
+      const logs = state.nutritionLogs.filter(l => l.date === currentDate);
+      const totals = logs.reduce((acc, l) => ({
+        cal: acc.cal + l.cal,
+        pro: acc.pro + l.pro,
+        carb: acc.carb + l.carb,
+        fat: acc.fat + l.fat,
+        fiber: acc.fiber + (l.fiber || 0),
+        sugar: acc.sugar + (l.sugar || 0),
+        satFat: acc.satFat + (l.satFat || 0),
+        chol: acc.chol + (l.chol || 0),
+        sodium: acc.sodium + (l.sodium || 0)
+      }), { cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0, sugar: 0, satFat: 0, chol: 0, sodium: 0 });
+
+      const t = state.targets;
+      document.getElementById('sumCalories').textContent = Math.round(totals.cal);
+      document.getElementById('targetCaloriesDisplay').textContent = t.calories;
+      const rem = Math.round(t.calories - totals.cal);
+      document.getElementById('remainingCaloriesText').textContent = rem >= 0 ? `${rem} kcal remaining` : `${Math.abs(rem)} kcal over target`;
+      document.getElementById('remainingCaloriesText').className = 'mt-0.5 text-xs ' + (rem >= 0 ? 'text-zinc-400' : 'text-rose-400 font-semibold');
+
+      const calPct = Math.min(100, Math.round((totals.cal / Math.max(1, t.calories)) * 100));
+      document.getElementById('calorieProgressBar').style.width = calPct + '%';
+
+      const setMacro = (val, target, valId, tgtId, pctId, barId) => {
+        const pct = Math.round((val / Math.max(1, target)) * 100);
+        document.getElementById(valId).textContent = Math.round(val);
+        document.getElementById(tgtId).textContent = target;
+        document.getElementById(pctId).textContent = pct + '%';
+        document.getElementById(barId).style.width = Math.min(100, pct) + '%';
+      };
+      setMacro(totals.pro, t.protein, 'sumProtein', 'targetProteinDisplay', 'sumProteinPct', 'proteinProgressBar');
+      setMacro(totals.carb, t.carbs, 'sumCarbs', 'targetCarbsDisplay', 'sumCarbsPct', 'carbsProgressBar');
+      setMacro(totals.fat, t.fat, 'sumFat', 'targetFatDisplay', 'sumFatPct', 'fatProgressBar');
+
+      document.getElementById('sumFiber').textContent = +totals.fiber.toFixed(1);
+      document.getElementById('targetFiberDisplay').textContent = t.fiber ?? 30;
+      document.getElementById('sumSugar').textContent = +totals.sugar.toFixed(1);
+      document.getElementById('targetSugarDisplay').textContent = t.sugar ?? 50;
+      document.getElementById('sumSatFat').textContent = +totals.satFat.toFixed(1);
+      document.getElementById('targetSatFatDisplay').textContent = t.satFat ?? 20;
+      document.getElementById('sumChol').textContent = Math.round(totals.chol);
+      document.getElementById('targetCholDisplay').textContent = t.cholesterol ?? 300;
+      document.getElementById('sumSodium').textContent = Math.round(totals.sodium);
+      document.getElementById('targetSodiumDisplay').textContent = t.sodium ?? 2300;
+
+      // Water intake summary
+      const waterMl = (state.waterLogs || []).filter(w => w.date === currentDate).reduce((s, w) => s + (w.ml || 0), 0);
+      const waterTarget = t.waterMl ?? 3000;
+      document.getElementById('sumWaterLiters').textContent = (waterMl / 1000).toFixed(2) + ' L';
+      document.getElementById('sumWaterGlasses').textContent = +(waterMl / 250).toFixed(1);
+      document.getElementById('sumWaterMl').textContent = waterMl;
+      document.getElementById('targetWaterDisplay').textContent = waterTarget;
+      document.getElementById('waterProgressBar').style.width = Math.min(100, Math.round((waterMl / Math.max(1, waterTarget)) * 100)) + '%';
+
+      const mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+      const container = document.getElementById('mealsListContainer');
+      container.innerHTML = mealTypes.map(mt => {
+        const items = logs.filter(l => l.mealType === mt);
+        const mtCal = Math.round(items.reduce((s, i) => s + i.cal, 0));
+        const mtPro = items.reduce((s, i) => s + i.pro, 0).toFixed(1);
+        return `
+          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900/90 px-4 py-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-200">${mt}</h3>
+              <span class="text-xs font-semibold text-zinc-400">${mtCal} kcal · <span class="text-emerald-400">${mtPro}g P</span></span>
+            </div>
+            ${items.length === 0 ? `<div class="px-4 py-3 text-xs text-zinc-500">No items logged yet.</div>` : `
+              <div class="divide-y divide-zinc-800/60">
+                ${items.map(i => `
+                  <div class="flex items-center justify-between px-4 py-3 gap-3 hover:bg-zinc-800/30 transition">
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-white truncate">${i.foodName} ${i.oilBuffer ? `<span class="ml-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">+${i.oilBuffer} oil</span>` : ''}</p>
+                      <p class="text-[11px] text-zinc-400">${i.qty} ${i.unit === 'bowl' ? `${i.bowlSize || 'medium'} bowl` : i.unit} (${i.grams}g) · <span class="text-emerald-400">P ${i.pro}g</span> · <span class="text-amber-400">C ${i.carb}g</span> · <span class="text-rose-400">F ${i.fat}g</span></p>
+                      <p class="text-[10px] text-zinc-500 mt-0.5">Fib ${i.fiber ?? 0}g · Sug ${i.sugar ?? 0}g · Sat ${i.satFat ?? 0}g · Chol ${i.chol ?? 0}mg · Sod ${i.sodium ?? 0}mg</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <span class="text-sm font-bold text-white">${Math.round(i.cal)} <span class="text-[10px] font-normal text-zinc-400">kcal</span></span>
+                      <button onclick="deleteNutritionLog('${i.id}')" class="rounded-lg p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400 transition" title="Delete">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deleteNutritionLog = function(id) {
+      state.nutritionLogs = state.nutritionLogs.filter(l => l.id !== id);
+      saveState();
+      renderFuelTab();
+    };
+
+    // Water Quick-Add Buttons & Undo
+    document.querySelectorAll('.water-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ml = parseInt(btn.dataset.waterAdd, 10) || 250;
+        state.waterLogs = state.waterLogs || [];
+        state.waterLogs.push({ id: 'wt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), date: currentDate, ml });
+        saveState();
+        renderFuelTab();
+        if (currentTab === 'reports') renderReports();
+        showToast(ml >= 1000 ? `Added ${ml / 1000} L water` : `Added ${ml} ml water`);
+      });
+    });
+    document.getElementById('waterUndoBtn').addEventListener('click', () => {
+      state.waterLogs = state.waterLogs || [];
+      for (let i = state.waterLogs.length - 1; i >= 0; i--) {
+        if (state.waterLogs[i].date === currentDate) {
+          const removed = state.waterLogs.splice(i, 1)[0];
+          saveState();
+          renderFuelTab();
+          if (currentTab === 'reports') renderReports();
+          showToast(`Removed ${removed.ml >= 1000 ? (removed.ml / 1000) + ' L' : removed.ml + ' ml'} water`);
+          return;
+        }
+      }
+      showToast('No water logged for this day', 'error');
+    });
+
+    // Edit Targets Modal
+    document.getElementById('openTargetsModalBtn').addEventListener('click', () => {
+      document.getElementById('targetCalInput').value = state.targets.calories;
+      document.getElementById('targetProInput').value = state.targets.protein;
+      document.getElementById('targetCarbInput').value = state.targets.carbs;
+      document.getElementById('targetFatInput').value = state.targets.fat;
+      document.getElementById('targetFiberInput').value = state.targets.fiber ?? 30;
+      document.getElementById('targetSugarInput').value = state.targets.sugar ?? 50;
+      document.getElementById('targetSatFatInput').value = state.targets.satFat ?? 20;
+      document.getElementById('targetCholInput').value = state.targets.cholesterol ?? 300;
+      document.getElementById('targetSodiumInput').value = state.targets.sodium ?? 2300;
+      document.getElementById('targetWaterInput').value = state.targets.waterMl ?? 3000;
+      openModal('targetsModal');
+    });
+    document.getElementById('saveTargetsBtn').addEventListener('click', () => {
+      state.targets = {
+        calories: parseInt(document.getElementById('targetCalInput').value, 10) || 1950,
+        protein: parseInt(document.getElementById('targetProInput').value, 10) || 135,
+        carbs: parseInt(document.getElementById('targetCarbInput').value, 10) || 180,
+        fat: parseInt(document.getElementById('targetFatInput').value, 10) || 65,
+        fiber: parseInt(document.getElementById('targetFiberInput').value, 10) || 30,
+        sugar: parseInt(document.getElementById('targetSugarInput').value, 10) || 50,
+        satFat: parseInt(document.getElementById('targetSatFatInput').value, 10) || 20,
+        cholesterol: parseInt(document.getElementById('targetCholInput').value, 10) || 300,
+        sodium: parseInt(document.getElementById('targetSodiumInput').value, 10) || 2300,
+        waterMl: parseInt(document.getElementById('targetWaterInput').value, 10) || 3000
+      };
+      saveState();
+      closeModal('targetsModal');
+      renderFuelTab();
+      if (currentTab === 'reports') renderReports();
+      showToast('Daily targets updated');
+    });
+
+    // Custom Food Modal
+    document.getElementById('openCustomFoodModalBtn').addEventListener('click', () => openModal('customFoodModal'));
+    document.getElementById('saveCustomFoodBtn').addEventListener('click', () => {
+      const name = document.getElementById('cfName').value.trim();
+      if (!name) return showToast('Enter a food name', 'error');
+      const unit = document.getElementById('cfUnit').value;
+      const pieceGrams = parseFloat(document.getElementById('cfPieceGrams').value) || 100;
+      const cal = parseFloat(document.getElementById('cfCal').value) || 0;
+      const pro = parseFloat(document.getElementById('cfPro').value) || 0;
+      const carb = parseFloat(document.getElementById('cfCarb').value) || 0;
+      const fat = parseFloat(document.getElementById('cfFat').value) || 0;
+      const fiber = parseFloat(document.getElementById('cfFiber').value) || 0;
+      const sugar = parseFloat(document.getElementById('cfSugar').value) || 0;
+      const satFat = parseFloat(document.getElementById('cfSatFat').value) || 0;
+      const chol = parseFloat(document.getElementById('cfChol').value) || 0;
+      const sodium = parseFloat(document.getElementById('cfSodium').value) || 0;
+
+      // Normalize to per 100g if entered as per piece
+      const mult = unit === 'piece' ? (100 / pieceGrams) : 1;
+      const newFood = {
+        id: 'cf_' + Date.now(),
+        name,
+        pieceGrams,
+        cal: Math.round(cal * mult),
+        pro: +(pro * mult).toFixed(1),
+        carb: +(carb * mult).toFixed(1),
+        fat: +(fat * mult).toFixed(1),
+        fiber: +(fiber * mult).toFixed(1),
+        sugar: +(sugar * mult).toFixed(1),
+        satFat: +(satFat * mult).toFixed(1),
+        chol: Math.round(chol * mult),
+        sodium: Math.round(sodium * mult)
+      };
+      state.foods.unshift(newFood);
+      saveState();
+      closeModal('customFoodModal');
+      selectedFood = newFood;
+      foodSearchInput.value = newFood.name;
+      updateFoodPreview();
+      showToast(`Added "${name}" to food library`);
+    });
+
+    // =========================================================================
+    // TAB 2: GYM (STRENGTH & CARDIO LOGGER)
+    // =========================================================================
+    const exerciseCategorySelect = document.getElementById('exerciseCategorySelect');
+    const exerciseSearchInput = document.getElementById('exerciseSearchInput');
+    const exerciseSuggestions = document.getElementById('exerciseSuggestions');
+    const exerciseSelect = document.getElementById('exerciseSelect');
+    const exerciseCountBadge = document.getElementById('exerciseCountBadge');
+    const strengthInputsPanel = document.getElementById('strengthInputsPanel');
+    const cardioInputsPanel = document.getElementById('cardioInputsPanel');
+    const addWorkoutEntryBtn = document.getElementById('addWorkoutEntryBtn');
+    const copyLastSetBtn = document.getElementById('copyLastSetBtn');
+
+    function populateExerciseDropdown() {
+      const cat = exerciseCategorySelect.value;
+      const query = exerciseSearchInput ? exerciseSearchInput.value.trim().toLowerCase() : '';
+      const list = state.exercises.filter(e => {
+        const matchCat = cat === 'All' || e.category === cat;
+        const matchQuery = !query || e.name.toLowerCase().startsWith(query);
+        return matchCat && matchQuery;
+      });
+
+      if (exerciseCountBadge) {
+        exerciseCountBadge.textContent = `${list.length} exercise${list.length === 1 ? '' : 's'}`;
+      }
+
+      if (!list.length) {
+        exerciseSelect.innerHTML = '<option value="">No matching exercises</option>';
+        return;
+      }
+
+      // Group exercises cleanly with <optgroup> by category / subcategory
+      const groups = {};
+      list.forEach(e => {
+        const groupLabel = cat === 'All'
+          ? `${e.category} — ${e.subcategory || 'General'}`
+          : (e.subcategory || e.category);
+        if (!groups[groupLabel]) groups[groupLabel] = [];
+        groups[groupLabel].push(e);
+      });
+
+      exerciseSelect.innerHTML = Object.entries(groups).map(([label, items]) =>
+        `<optgroup label="${label}">${items.map(e => `<option value="${e.id}">${e.name}</option>`).join('')}</optgroup>`
+      ).join('');
+
+      toggleExerciseInputMode();
+    }
+
+    function toggleExerciseInputMode() {
+      const ex = state.exercises.find(e => e.id === exerciseSelect.value);
+      const isCardio = ex && ex.category === 'Cardio';
+      strengthInputsPanel.classList.toggle('hidden', isCardio);
+      cardioInputsPanel.classList.toggle('hidden', !isCardio);
+      copyLastSetBtn.classList.toggle('hidden', isCardio);
+      addWorkoutEntryBtn.textContent = isCardio ? '+ Log Cardio' : '+ Log Set';
+    }
+
+    function renderExerciseSuggestions(query) {
+      const cat = exerciseCategorySelect.value;
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        exerciseSuggestions.classList.add('hidden');
+        return;
+      }
+
+      const pool = state.exercises.filter(e => cat === 'All' || e.category === cat);
+      const matches = pool.filter(e => e.name.toLowerCase().startsWith(q)).slice(0, 25);
+
+      if (!matches.length) {
+        exerciseSuggestions.innerHTML = `<div class="px-3 py-2.5 text-xs text-zinc-400">No exercises starting with "${query}"</div>`;
+      } else {
+        exerciseSuggestions.innerHTML = matches.map(e => `
+          <button type="button" data-ex-id="${e.id}" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-left hover:bg-zinc-800 border-b border-zinc-800/60 last:border-0 transition">
+            <span class="text-sm font-medium text-white truncate">${e.name}</span>
+            <span class="shrink-0 rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">${e.category}</span>
+          </button>
+        `).join('');
+        exerciseSuggestions.querySelectorAll('button[data-ex-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const picked = state.exercises.find(x => x.id === btn.dataset.exId);
+            if (!picked) return;
+            exerciseSearchInput.value = picked.name;
+            exerciseSuggestions.classList.add('hidden');
+            populateExerciseDropdown();
+            exerciseSelect.value = picked.id;
+            toggleExerciseInputMode();
+          });
+        });
+      }
+      exerciseSuggestions.classList.remove('hidden');
+    }
+
+    exerciseCategorySelect.addEventListener('change', () => {
+      populateExerciseDropdown();
+      renderExerciseSuggestions(exerciseSearchInput.value);
+    });
+    exerciseSearchInput.addEventListener('input', () => {
+      populateExerciseDropdown();
+      renderExerciseSuggestions(exerciseSearchInput.value);
+    });
+    exerciseSearchInput.addEventListener('focus', () => {
+      if (exerciseSearchInput.value.trim()) {
+        renderExerciseSuggestions(exerciseSearchInput.value);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!exerciseSearchInput.contains(e.target) && !exerciseSuggestions.contains(e.target)) {
+        exerciseSuggestions.classList.add('hidden');
+      }
+    });
+    exerciseSelect.addEventListener('change', toggleExerciseInputMode);
+
+    copyLastSetBtn.addEventListener('click', () => {
+      const exId = exerciseSelect.value;
+      const last = [...state.workoutLogs].reverse().find(w => w.type === 'strength' && w.exerciseId === exId)
+        || [...state.workoutLogs].reverse().find(w => w.type === 'strength');
+      if (!last) return showToast('No previous set found', 'error');
+      document.getElementById('setSideSelect').value = last.side || 'Both';
+      document.getElementById('setWeightInput').value = last.weight;
+      document.getElementById('setRepsInput').value = last.reps;
+      document.getElementById('setWarmupToggle').checked = false;
+      showToast('Copied last set');
+    });
+
+    addWorkoutEntryBtn.addEventListener('click', () => {
+      const ex = state.exercises.find(e => e.id === exerciseSelect.value);
+      if (!ex) return;
+
+      if (ex.category === 'Cardio') {
+        const duration = parseFloat(document.getElementById('cardioDurationInput').value);
+        if (!duration || duration <= 0) return showToast('Enter duration in minutes', 'error');
+        const distance = parseFloat(document.getElementById('cardioDistanceInput').value) || 0;
+        const incline = document.getElementById('cardioInclineInput').value.trim();
+        const speed = parseFloat(document.getElementById('cardioSpeedInput').value) || 0;
+
+        state.workoutLogs.push({
+          id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date: currentDate,
+          type: 'cardio',
+          exerciseId: ex.id,
+          exerciseName: ex.name,
+          category: ex.category,
+          duration,
+          distance,
+          incline,
+          speed
+        });
+      } else {
+        const weight = parseFloat(document.getElementById('setWeightInput').value);
+        const reps = parseInt(document.getElementById('setRepsInput').value, 10);
+        if (isNaN(weight) || weight < 0 || !reps || reps <= 0) return showToast('Enter valid weight & reps', 'error');
+        const side = document.getElementById('setSideSelect').value;
+        const isWarmup = document.getElementById('setWarmupToggle').checked;
+
+        state.workoutLogs.push({
+          id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date: currentDate,
+          type: 'strength',
+          exerciseId: ex.id,
+          exerciseName: ex.name,
+          category: ex.category,
+          side,
+          weight,
+          reps,
+          isWarmup
+        });
+      }
+      saveState();
+      renderGymTab();
+      showToast(`Logged ${ex.name}`);
+    });
+
+    function renderGymTab() {
+      const logs = state.workoutLogs.filter(w => w.date === currentDate);
+      const strengthLogs = logs.filter(w => w.type === 'strength');
+      const cardioLogs = logs.filter(w => w.type === 'cardio');
+      const totalSets = strengthLogs.length;
+      const totalVolume = strengthLogs.filter(w => !w.isWarmup).reduce((s, w) => s + (w.weight * w.reps), 0);
+      const cardioMin = cardioLogs.reduce((s, w) => s + w.duration, 0);
+
+      document.getElementById('gymTotalSets').textContent = totalSets;
+      document.getElementById('gymTotalVolume').textContent = Math.round(totalVolume).toLocaleString('en-IN');
+      document.getElementById('gymCardioMin').textContent = cardioMin;
+
+      const container = document.getElementById('workoutListContainer');
+      if (logs.length === 0) {
+        container.innerHTML = `<div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-8 text-center text-sm text-zinc-500">No sets or cardio logged for ${formatDateLabel(currentDate)}. Start logging above!</div>`;
+        return;
+      }
+
+      // Group by exerciseName
+      const groups = {};
+      logs.forEach(w => {
+        if (!groups[w.exerciseName]) groups[w.exerciseName] = { category: w.category, type: w.type, items: [] };
+        groups[w.exerciseName].items.push(w);
+      });
+
+      container.innerHTML = Object.entries(groups).map(([name, g]) => `
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 overflow-hidden">
+          <div class="flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900 px-4 py-2.5">
+            <h3 class="text-sm font-bold text-white">${name}</h3>
+            <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${g.type === 'cardio' ? 'text-cyan-400' : 'text-indigo-400'}">${g.category}</span>
+          </div>
+          <div class="divide-y divide-zinc-800/60">
+            ${g.items.map((item, idx) => item.type === 'cardio' ? `
+              <div class="flex items-center justify-between px-4 py-2.5 text-sm">
+                <div class="text-zinc-300">
+                  <span class="font-bold text-cyan-400">${item.duration} min</span>
+                  ${item.distance ? ` · ${item.distance} km` : ''}
+                  ${item.speed ? ` · ${item.speed} km/h` : ''}
+                  ${item.incline ? ` · ${item.incline}` : ''}
+                </div>
+                <button onclick="deleteWorkoutLog('${item.id}')" class="rounded-lg p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400 transition">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+            ` : `
+              <div class="flex items-center justify-between px-4 py-2.5 text-sm">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 text-xs font-bold text-zinc-500">#${idx + 1}</span>
+                  <span class="font-bold text-white">${item.weight} kg × ${item.reps}</span>
+                  <span class="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">${item.side}</span>
+                  ${item.isWarmup ? `<span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">Warmup</span>` : `<span class="text-[11px] text-zinc-500">${Math.round(item.weight * item.reps)} kg vol</span>`}
+                </div>
+                <button onclick="deleteWorkoutLog('${item.id}')" class="rounded-lg p-1.5 text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400 transition">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.deleteWorkoutLog = function(id) {
+      state.workoutLogs = state.workoutLogs.filter(w => w.id !== id);
+      saveState();
+      renderGymTab();
+    };
+
+    // Custom Exercise Modal
+    document.getElementById('openCustomExerciseModalBtn').addEventListener('click', () => openModal('customExerciseModal'));
+    document.getElementById('saveCustomExerciseBtn').addEventListener('click', () => {
+      const name = document.getElementById('ceName').value.trim();
+      const category = document.getElementById('ceCategory').value;
+      if (!name) return showToast('Enter an exercise name', 'error');
+      const anim = category === 'Cardio' ? 'stride' : category === 'Back' ? 'row' : category === 'Biceps' ? 'curl' : category === 'Triceps' ? 'extend' : category === 'Legs' ? 'squat' : category === 'Core / Abs' ? 'crunch' : 'press';
+      const newEx = {
+        id: 'ce_' + Date.now(),
+        name,
+        category,
+        subcategory: 'Custom',
+        anim,
+        type: category === 'Cardio' ? 'Cardio' : 'Custom',
+        muscle: category,
+        cue1: 'Maintain braced core and controlled tempo.',
+        cue2: 'Use full range of motion on every rep.'
+      };
+      state.exercises.unshift(newEx);
+      saveState();
+      closeModal('customExerciseModal');
+      exerciseCategorySelect.value = 'All';
+      exerciseSearchInput.value = '';
+      populateExerciseDropdown();
+      exerciseSelect.value = newEx.id;
+      toggleExerciseInputMode();
+      showToast(`Added "${name}"`);
+    });
+
+    // Rest Timer Logic
+    let timerSeconds = 90;
+    let timerRemaining = 90;
+    let timerInterval = null;
+    const restTimerDisplay = document.getElementById('restTimerDisplay');
+    const timerStartPauseBtn = document.getElementById('timerStartPauseBtn');
+
+    function renderTimer() {
+      const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+      const s = String(timerRemaining % 60).padStart(2, '0');
+      restTimerDisplay.textContent = `${m}:${s}`;
+      restTimerDisplay.className = 'font-mono text-2xl font-extrabold ' + (timerRemaining <= 10 && timerRemaining > 0 ? 'text-amber-400' : timerRemaining === 0 ? 'text-emerald-400' : 'text-white');
+    }
+
+    document.querySelectorAll('.timer-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerSeconds = parseInt(btn.dataset.preset, 10);
+        timerRemaining = timerSeconds;
+        timerStartPauseBtn.textContent = 'Start';
+        renderTimer();
+      });
+    });
+
+    timerStartPauseBtn.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerStartPauseBtn.textContent = 'Start';
+      } else {
+        if (timerRemaining <= 0) timerRemaining = timerSeconds;
+        timerStartPauseBtn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          renderTimer();
+          if (timerRemaining <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerStartPauseBtn.textContent = 'Start';
+            showToast('Rest complete — next set!');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = timerSeconds;
+      timerStartPauseBtn.textContent = 'Start';
+      renderTimer();
+    });
+
+    // =========================================================================
+    // TAB 3: REPORTS & BACKUPS (Chart.js)
+    // =========================================================================
+    function getLast7Days() {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        days.push(shiftDateStr(currentDate, -i));
+      }
+      return days;
+    }
+
+    function renderReports() {
+      const days = getLast7Days();
+      const labels = days.map(d => formatDateLabel(d));
+      const calData = days.map(d => Math.round(state.nutritionLogs.filter(l => l.date === d).reduce((s, l) => s + l.cal, 0)));
+      const proData = days.map(d => +state.nutritionLogs.filter(l => l.date === d).reduce((s, l) => s + l.pro, 0).toFixed(1));
+      const waterDataL = days.map(d => +((state.waterLogs || []).filter(w => w.date === d).reduce((s, w) => s + (w.ml || 0), 0) / 1000).toFixed(2));
+      const waterTargetL = +((state.targets.waterMl ?? 3000) / 1000).toFixed(2);
+      const targetLine = days.map(() => state.targets.calories);
+
+      // 1. Calories Chart
+      if (caloriesChartInstance) caloriesChartInstance.destroy();
+      caloriesChartInstance = new Chart(document.getElementById('caloriesChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Eaten (kcal)', data: calData, backgroundColor: 'rgba(16, 185, 129, 0.75)', borderRadius: 6 },
+            { label: 'Target (kcal)', data: targetLine, type: 'line', borderColor: '#f59e0b', borderWidth: 2, borderDash: [5, 5], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' } },
+            y: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' }, beginAtZero: true }
+          }
+        }
+      });
+
+      // 2. Protein Chart
+      if (proteinChartInstance) proteinChartInstance.destroy();
+      proteinChartInstance = new Chart(document.getElementById('proteinChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Protein (g)', data: proData, backgroundColor: 'rgba(52, 211, 153, 0.75)', borderRadius: 6 },
+            { label: 'Target (g)', data: days.map(() => state.targets.protein), type: 'line', borderColor: '#6366f1', borderWidth: 2, borderDash: [5, 5], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' } },
+            y: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' }, beginAtZero: true }
+          }
+        }
+      });
+
+      // 2b. Water Chart (Liters)
+      if (waterChartInstance) waterChartInstance.destroy();
+      waterChartInstance = new Chart(document.getElementById('waterChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Water (L)', data: waterDataL, backgroundColor: 'rgba(6, 182, 212, 0.75)', borderRadius: 6 },
+            { label: `Target (${waterTargetL} L)`, data: days.map(() => waterTargetL), type: 'line', borderColor: '#38bdf8', borderWidth: 2, borderDash: [5, 5], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' } },
+            y: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' }, beginAtZero: true }
+          }
+        }
+      });
+
+      // 3. Exercise Progression Dropdown & Chart
+      const loggedExNames = [...new Set(state.workoutLogs.filter(w => w.type === 'strength').map(w => w.exerciseName))];
+      const exSelect = document.getElementById('reportExerciseSelect');
+      const prevVal = exSelect.value;
+      if (loggedExNames.length === 0) {
+        exSelect.innerHTML = '<option value="">No strength data</option>';
+      } else {
+        exSelect.innerHTML = loggedExNames.map(n => `<option value="${n}">${n}</option>`).join('');
+        if (loggedExNames.includes(prevVal)) exSelect.value = prevVal;
+      }
+      renderProgressionChart();
+    }
+
+    function renderProgressionChart() {
+      const exName = document.getElementById('reportExerciseSelect').value;
+      const metric = document.getElementById('reportMetricSelect').value;
+      const filtered = state.workoutLogs.filter(w => w.type === 'strength' && !w.isWarmup && w.exerciseName === exName);
+      const byDate = {};
+      filtered.forEach(w => {
+        if (!byDate[w.date]) byDate[w.date] = { volume: 0, maxWeight: 0 };
+        byDate[w.date].volume += w.weight * w.reps;
+        if (w.weight > byDate[w.date].maxWeight) byDate[w.date].maxWeight = w.weight;
+      });
+      const sortedDates = Object.keys(byDate).sort();
+      const labels = sortedDates.map(d => formatDateLabel(d));
+      const data = sortedDates.map(d => Math.round(byDate[d][metric]));
+
+      if (progressionChartInstance) progressionChartInstance.destroy();
+      progressionChartInstance = new Chart(document.getElementById('progressionChart'), {
+        type: 'line',
+        data: {
+          labels: labels.length ? labels : ['No data'],
+          datasets: [{
+            label: metric === 'volume' ? 'Total Volume (kg)' : 'Max Weight (kg)',
+            data: data.length ? data : [0],
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99, 102, 241, 0.2)',
+            borderWidth: 2.5,
+            tension: 0.3,
+            fill: true,
+            pointRadius: 4,
+            pointBackgroundColor: '#818cf8'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#a1a1aa', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' } },
+            y: { ticks: { color: '#a1a1aa' }, grid: { color: '#27272a' }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    document.getElementById('reportExerciseSelect').addEventListener('change', renderProgressionChart);
+    document.getElementById('reportMetricSelect').addEventListener('change', renderProgressionChart);
+
+    // Export Helpers
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      downloadFile(JSON.stringify(state, null, 2), `fithisab-backup-${getTodayStr()}.json`, 'application/json');
+      showToast('JSON backup exported');
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', () => {
+      const cutoff = shiftDateStr(getTodayStr(), -HISTORY_RETENTION_DAYS);
+      const dateSet = new Set();
+      (state.nutritionLogs || []).forEach(l => { if (l.date >= cutoff) dateSet.add(l.date); });
+      (state.workoutLogs || []).forEach(w => { if (w.date >= cutoff) dateSet.add(w.date); });
+      (state.waterLogs || []).forEach(w => { if (w.date >= cutoff) dateSet.add(w.date); });
+      Object.keys(state.dailyProfiles || {}).forEach(d => { if (d >= cutoff) dateSet.add(d); });
+
+      const dates = [...dateSet].sort().reverse();
+      const rowsHtml = dates.length ? dates.map(d => {
+        const p = (state.dailyProfiles || {})[d];
+        const meals = (state.nutritionLogs || []).filter(l => l.date === d);
+        const cal = Math.round(meals.reduce((s, l) => s + l.cal, 0));
+        const pro = meals.reduce((s, l) => s + l.pro, 0).toFixed(1);
+        const carb = meals.reduce((s, l) => s + l.carb, 0).toFixed(1);
+        const fat = meals.reduce((s, l) => s + l.fat, 0).toFixed(1);
+        const waterL = ((state.waterLogs || []).filter(w => w.date === d).reduce((s, w) => s + (w.ml || 0), 0) / 1000).toFixed(2);
+        const wLogs = (state.workoutLogs || []).filter(w => w.date === d);
+        const sets = wLogs.filter(w => w.type === 'strength').length;
+        const vol = Math.round(wLogs.filter(w => w.type === 'strength' && !w.isWarmup).reduce((s, w) => s + (w.weight * w.reps), 0));
+        const cardioMin = wLogs.filter(w => w.type === 'cardio').reduce((s, w) => s + w.duration, 0);
+        const profText = p ? `${p.weightKg}kg / ${p.heightCm}cm / ${p.workoutLevel} (${p.goal})` : '—';
+        return `
+          <tr>
+            <td>${d}</td>
+            <td>${profText}</td>
+            <td>${cal} kcal</td>
+            <td>${pro}g / ${carb}g / ${fat}g</td>
+            <td>${waterL} L</td>
+            <td>${sets} sets (${vol} kg)${cardioMin ? ` · ${cardioMin}m cardio` : ''}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="6" style="text-align:center;color:#666;padding:20px;">No records found in the last 90 days.</td></tr>`;
+
+      const win = window.open('', '_blank', 'width=960,height=700');
+      if (!win) {
+        return showToast('Please allow pop-ups to export PDF', 'error');
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>FITHISAB — 3-Month Fitness Report</title>
+          <style>
+            body { font-family: Arial, sans-serif; color: #18181b; padding: 28px; }
+            h1 { margin: 0; font-size: 22px; }
+            .sub { color: #52525b; font-size: 12px; margin: 4px 0 18px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #d4d4d8; padding: 8px 10px; text-align: left; }
+            th { background: #f4f4f5; font-weight: 700; }
+            tr:nth-child(even) { background: #fafafa; }
+            .footer { margin-top: 18px; font-size: 11px; color: #71717a; }
+          </style>
+        </head>
+        <body>
+          <h1>FITHISAB — 3-Month (90-Day) History Report</h1>
+          <div class="sub">Generated on ${getTodayStr()} · Range: ${cutoff} to ${getTodayStr()} · Every Bite. Every Rep. Every Result.</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Profile (Weight / Height / Workout / Goal)</th>
+                <th>Calories</th>
+                <th>P / C / F</th>
+                <th>Water</th>
+                <th>Gym Summary</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="footer">Tip: Choose "Save as PDF" as the destination in your print dialog.</div>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    });
+
+    document.getElementById('exportNutritionCsvBtn').addEventListener('click', () => {
+      const header = 'date,mealType,foodName,qty,unit,grams,oilBuffer,cal,pro,carb,fat,fiber,sugar,satFat,chol_mg,sodium_mg\n';
+      const rows = state.nutritionLogs.map(l => `${l.date},${l.mealType},"${l.foodName}",${l.qty},${l.unit},${l.grams},${l.oilBuffer || 0},${l.cal},${l.pro},${l.carb},${l.fat},${l.fiber ?? 0},${l.sugar ?? 0},${l.satFat ?? 0},${l.chol ?? 0},${l.sodium ?? 0}`).join('\n');
+      downloadFile(header + rows, `fithisab-food-${getTodayStr()}.csv`, 'text/csv');
+      showToast('Nutrition CSV exported');
+    });
+
+    document.getElementById('exportWorkoutsCsvBtn').addEventListener('click', () => {
+      const header = 'date,type,exerciseName,category,side,weight,reps,isWarmup,duration,distance,incline,speed\n';
+      const rows = state.workoutLogs.map(w => `${w.date},${w.type},"${w.exerciseName}",${w.category},${w.side || ''},${w.weight || ''},${w.reps || ''},${w.isWarmup || false},${w.duration || ''},${w.distance || ''},"${w.incline || ''}",${w.speed || ''}`).join('\n');
+      downloadFile(header + rows, `fithisab-workouts-${getTodayStr()}.csv`, 'text/csv');
+      showToast('Workouts CSV exported');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.nutritionLogs || !imported.workoutLogs) throw new Error('Invalid backup format');
+          state = imported;
+          saveState();
+          populateExerciseDropdown();
+          updateDateUI();
+          showToast('Backup imported successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Load 7-Day Demo Data
+    document.getElementById('loadDemoDataBtn').addEventListener('click', () => {
+      askConfirm('Load 7-Day Demo Data?', 'This will add sample Indian meals and gym sessions across the last 7 days so you can preview the charts.', () => {
+        const today = getTodayStr();
+        const sampleMeals = [
+          { offset: -6, cal: 1880, pro: 128 },
+          { offset: -5, cal: 1990, pro: 138 },
+          { offset: -4, cal: 1820, pro: 122 },
+          { offset: -3, cal: 2050, pro: 145 },
+          { offset: -2, cal: 1910, pro: 134 },
+          { offset: -1, cal: 1960, pro: 140 },
+          { offset: 0, cal: 1750, pro: 125 }
+        ];
+        sampleMeals.forEach((s, idx) => {
+          const d = shiftDateStr(today, s.offset);
+          state.nutritionLogs.push(
+            { id: 'demo_n1_' + idx, date: d, mealType: 'Breakfast', foodId: 'boiled_egg', foodName: 'Boiled Egg (whole)', qty: 3, unit: 'piece', grams: 150, oilBuffer: 0, cal: 233, pro: 19.5, carb: 1.7, fat: 16.5 },
+            { id: 'demo_n2_' + idx, date: d, mealType: 'Lunch', foodId: 'chicken_breast', foodName: 'Chicken Breast (cooked)', qty: 200, unit: 'g', grams: 200, oilBuffer: 0, cal: 330, pro: 62, carb: 0, fat: 7.2 },
+            { id: 'demo_n3_' + idx, date: d, mealType: 'Lunch', foodId: 'roti', foodName: 'Whole Wheat Roti', qty: 3, unit: 'piece', grams: 105, oilBuffer: 0, cal: 312, pro: 10.3, carb: 58.8, fat: 3.9 },
+            { id: 'demo_n4_' + idx, date: d, mealType: 'Dinner', foodId: 'paneer', foodName: 'Paneer (cottage cheese)', qty: 100, unit: 'g', grams: 100, oilBuffer: 80, cal: 345, pro: 18.3, carb: 3.4, fat: 29.7 },
+            { id: 'demo_n5_' + idx, date: d, mealType: 'Snacks', foodId: 'whey_protein', foodName: 'Whey / Chocolate Protein Powder', qty: 1, unit: 'piece', grams: 33, oilBuffer: 0, cal: s.cal - 1220, pro: +(s.pro - 110.1).toFixed(1), carb: 12, fat: 2 }
+          );
+        });
+        // Sample Bench Press progression
+        [
+          { offset: -6, w: 50, r: 10 }, { offset: -6, w: 55, r: 8 },
+          { offset: -3, w: 55, r: 10 }, { offset: -3, w: 60, r: 8 },
+          { offset: 0, w: 60, r: 10 }, { offset: 0, w: 65, r: 6 }
+        ].forEach((s, idx) => {
+          state.workoutLogs.push({
+            id: 'demo_w_' + idx,
+            date: shiftDateStr(today, s.offset),
+            type: 'strength',
+            exerciseId: 'bench_press',
+            exerciseName: 'Bench Press',
+            category: 'Chest',
+            side: 'Both',
+            weight: s.w,
+            reps: s.r,
+            isWarmup: false
+          });
+        });
+        saveState();
+        updateDateUI();
+        showToast('Loaded 7-day demo data!');
+      });
+    });
+
+    // Clear All Data
+    document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+      askConfirm('Clear All Data?', 'This will permanently delete all logged meals, water logs, and workouts from this browser.', () => {
+        state.nutritionLogs = [];
+        state.workoutLogs = [];
+        state.waterLogs = [];
+        saveState();
+        updateDateUI();
+        showToast('All data cleared');
+      });
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    populateExerciseDropdown();
+    renderTimer();
+    updateDateUI();
+    switchTab('fuel');
+    pullStateFromServer();
+  </script>
+</body>
+</html>
