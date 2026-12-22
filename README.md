@@ -11,6 +11,20 @@ The intention behind **FITHISAB** is to give you a single, zero-subscription fit
 
 ---
 
+## Indian Food Database (1,519 Entries)
+
+FITHISAB includes an expanded Indian food catalogue covering all **28 states, 8 Union Territories, common everyday foods, and regional/category extras** (`foods-indian.json`), merged automatically into both `DEFAULT_FOODS` and the live `state.foods` array on page load so cached `data.json` sessions still get the full search list.
+
+### How It Works
+- **Raw source (local only):** `catalogue-raw.txt` (kept out of Git)
+- **Generator script:** `build-foods-json.js` parses and deduplicates entries into `foods-indian.json`
+- **Frontend loader:** `index.html` fetches `/foods-indian.json` (`cache: 'no-store'`) on `window.load`, deduplicates by `id`, merges into `DEFAULT_FOODS` and `state.foods`, and re-triggers the search dropdown if a query is already typed.
+
+### Rebuilding the Database
+```bash
+node build-foods-json.js
+---
+
 ## Complete User Manual
 
 ### 1. Navigating the App & Switching Dates
